@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scholarship Scout</title>
+<meta name="description" content="500+ free scholarships for U.S. high school seniors, national and for every state, sorted by deadline. No account, no spam. Filter by essay, amount and major, and track what you apply to.">
+<link rel="canonical" href="https://scholarshipscout.github.io/">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scholarship Scout">
+<meta property="og:title" content="Scholarship Scout: 500+ free scholarships for high school seniors">
+<meta property="og:description" content="National and state scholarships sorted by deadline. No account, no spam. Free tracker for everything you apply to.">
+<meta property="og:url" content="https://scholarshipscout.github.io/">
+<meta property="og:image" content="https://scholarshipscout.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -245,6 +258,7 @@ footer b{color:var(--ink)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line)}.stack tr.grp{display:block;padding:0}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:4px 0;text-align:right}.stack tr.grp td{display:block;text-align:left}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left;flex:none}.stack td.name{display:block;text-align:left;padding-bottom:6px}.stack td.name::before,.stack tr.grp td::before{display:none}.stack td.due{display:flex}.stack .left{display:inline;margin-left:6px}tbody tr:last-child{border-bottom:0}}
 @media(prefers-reduced-motion:reduce){.bar,.btn{transition:none}}
 </style>
+<script data-goatcounter="https://scholarshipscout.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -698,6 +712,34 @@ $("copyBtn").addEventListener("click", () => {
   (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { note.textContent = "Copied " + L.length + " scholarships. Paste them into a note or spreadsheet as a backup."; })
     .catch(() => { note.textContent = "Your browser blocked copying. Use the My list filter to see everything you've marked."; });
 });
+
+// ---- usage tracking (GoatCounter, no cookies, no personal data) ----
+const track = name => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: "use/" + name, title: name, event: true}); } catch (e) {} };
+const seen = {}; const once = name => { if (seen[name]) return; seen[name] = 1; track(name); };
+document.addEventListener("click", e => {
+  const t = e.target.closest("a,button"); if (!t) return;
+  if (t.matches(".name a")) track("open-scholarship");
+  else if (t.matches(".soon a")) track("open-due-soon");
+  else if (t.matches("a.cal")) track("add-to-calendar");
+  else if (t.matches(".cat")) track("category/" + t.dataset.cat.replace("q:",""));
+  else if (t.matches(".chip[data-c]")) track("chip/" + t.dataset.c);
+  else if (t.matches(".mo")) track("chart-month");
+  else if (t.matches("tr.grp button")) track("collapse-" + t.dataset.g);
+  else if (t.id) track("btn/" + t.id);
+  else if (t.matches(".nav a,header .btn")) track("nav" + (t.getAttribute("href") || ""));
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "state" && t.value) track("state/" + t.value);
+  else if (t.matches(".stsel") && t.value) track("tracker/" + t.value);
+  else if (["fEssay","fMin","fScope","fSort"].includes(t.id)) track("filter/" + t.id + "/" + t.value);
+  else if (t.closest("#profile")) once("profile-edit");
+});
+document.addEventListener("input", e => { if (e.target.id === "q") once("search-typed"); else if (e.target.closest("#essayGrid")) once("essay-written"); });
+document.querySelector(".essayWrap") && document.querySelector(".essayWrap").addEventListener("toggle", e => { if (e.target.open) track("essay-bank-open"); });
+document.querySelector("#profile") && document.querySelector("#profile").addEventListener("toggle", e => { if (e.target.open) track("profile-open"); });
+$("finder").addEventListener("submit", () => track("show-scholarships"));
+$("signup").addEventListener("submit", () => track("signup-submit"));
 
 const mailto = (subject, body) => "mailto:" + CONTACT + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 $("reportLink").addEventListener("click", e => { e.preventDefault(); location.href = mailto("Broken link on Scholarship Scout", "Scholarship name:\nWhat's wrong:"); });

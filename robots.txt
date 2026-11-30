@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://scholarshipscout.github.io/sitemap.xml
