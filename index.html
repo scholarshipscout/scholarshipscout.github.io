@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholarship Scout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool: calm, trustworthy, like a well-made product students and parents rely on
+   IDEA a clean finder: choose state, see what's due, track what you applied to
+   PICTURE the finder panel and a live "due soon" card in the first screen; a quiet month-by-month bar chart below
+   COLOUR warm off-white ground, near-black ink, one confident blue accent; green/red only for essay tags, orange only for urgency
+   TYPE Inter Tight 700 headings + Inter text
+   LAYOUT sticky top bar; hero = headline + finder (left) and due-soon card (right); stats strip; chart; list with filters and tracker; how; Pro; signup; FAQ; footer. Phone: stack */
+:root{color-scheme:light dark;
+--bg:light-dark(#fafaf8,#0e0f11);--surface:light-dark(#ffffff,#16181b);--sunk:light-dark(#f2f2ef,#1c1f23);
+--ink:light-dark(#111317,#f1f2f4);--mute:light-dark(#5d6370,#a3a9b5);--line:light-dark(#e5e5e1,#2a2e34);
+--accent:light-dark(#1d4ed8,#6b8cff);--accentSoft:light-dark(#eef2ff,#1b2547);--hot:light-dark(#c2410c,#fb923c);
+--okBg:light-dark(#e7f6ec,#163322);--ok:light-dark(#166534,#86efac);--esBg:light-dark(#fdeceb,#3a1a1a);--es:light-dark(#9f1239,#fda4af);--qBg:light-dark(#f0f1f3,#24272c);--q:light-dark(#475063,#c0c6d1);
+--blue1:light-dark(#eff5ff,#121c33);--blue2:light-dark(#dbe7ff,#1a2a4f);--sun:#fbbf24;--sunSoft:light-dark(#fff8e1,#2a2311);--mint:light-dark(#e9f9f0,#10261a);--green:light-dark(#15803d,#4ade80);--amber:light-dark(#b45309,#fbbf24);--rose:light-dark(#be123c,#fb7185);
+--shadow:0 1px 2px rgba(16,19,23,.04),0 4px 16px rgba(16,19,23,.05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+section{padding-block:clamp(40px,6vw,80px)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5vw,54px)}
+h2{font-size:clamp(26px,3.2vw,34px)}
+h3{font-size:18px;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:17px;max-width:56ch;margin:14px 0 0}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:8px 24px;min-height:64px}
+header.top .btn{white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:17px;text-decoration:none;margin-right:auto}
+.mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;display:grid;place-items:center;font-size:15px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
+.nav a{text-decoration:none;color:var(--mute);padding:8px 0}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid transparent;border-radius:10px;background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .12s,opacity .12s}
+.btn:hover{opacity:.9}
+.btn:active{transform:translateY(1px)}
+.btn.blue{background:var(--accent);color:#fff}
+.btn.line{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:38px;padding:7px 13px;font-size:14px}
+label{display:block;font-weight:500;font-size:14px;margin:0 0 6px;color:var(--ink)}
+input,select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{padding-block:clamp(40px,6vw,76px);background:radial-gradient(900px 420px at 85% -10%,#3b82f6 0%,transparent 60%),linear-gradient(160deg,#1e3a8a 0%,#1d4ed8 100%);color:#fff}
+.hero h1{color:#fff}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(251,191,36,.85) 62%);padding:0 .06em}
+.hero .sub{color:#dbe6ff}
+.hero .finder{border-color:transparent;box-shadow:0 10px 30px rgba(10,20,60,.25);color:var(--ink)}
+.hero .soon{border-color:transparent;box-shadow:0 10px 30px rgba(10,20,60,.25);color:var(--ink)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;color:#dbe6ff}
+.trust span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sun);margin-right:8px;vertical-align:1px}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.finder{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+.finder .btn{min-height:44px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.soon{padding:20px 20px 8px}
+.soonHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.soonHead span{font-size:13px;color:var(--mute)}
+.soon ol{list-style:none;margin:0;padding:0}
+.soon li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.soon li:first-child{border-top:0}
+.date{border:1px solid var(--line);border-radius:10px;text-align:center;line-height:1.1;padding:6px 0;font-variant-numeric:tabular-nums}
+.date b{display:block;font-family:"Inter Tight",sans-serif;font-size:19px}
+.date span{font-size:11px;color:var(--mute);font-weight:600}
+.soon a{font-weight:600;text-decoration:none;font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.soon a:hover{text-decoration:underline}
+.soon small{color:var(--mute);font-size:13px}
+.soon .amt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.stats div{padding:20px 4px 20px 20px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats div:nth-child(1) b{color:var(--accent)}.stats div:nth-child(2) b{color:var(--amber)}.stats div:nth-child(3) b{color:var(--green)}.stats div:nth-child(4) b{color:var(--rose)}
+.stats b{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.1}
+.stats span{font-size:14px;color:var(--mute)}
+.chartHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:20px}
+.chartHead p{margin:0;color:var(--mute);font-size:15px}
+.months{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;align-items:end;height:220px}
+.mo{display:flex;flex-direction:column;justify-content:flex-end;height:100%;cursor:pointer;background:none;border:0;color:inherit;padding:0;font:inherit;text-align:left;border-radius:8px}
+.mo .v{font-weight:600;font-size:14px;margin-bottom:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{background:linear-gradient(180deg,#93b4ff,#5b8bff);border:0;border-radius:6px;min-height:6px;transition:height .35s ease,background .2s}
+.mo.hot .bar{background:linear-gradient(180deg,#fb923c,#ea580c)}
+.mo:hover .bar{filter:brightness(.96)}
+.mo[aria-pressed=true] .bar{background:var(--ink);outline:3px solid var(--sun);outline-offset:2px}
+.mo .l{font-size:14px;font-weight:500;margin-top:8px}
+.mo .c{font-size:13px;color:var(--mute)}
+.listHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.listHead p{margin:0;color:var(--mute);font-size:14px}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.track{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px 18px;margin-bottom:18px;background:linear-gradient(90deg,var(--blue1),var(--surface) 60%);border:1px solid var(--line);border-radius:14px}
+.track h3{margin-right:auto;font-size:16px}
+.track div:nth-of-type(1) .n{color:var(--amber)}.track div:nth-of-type(2) .n{color:var(--accent)}.track div:nth-of-type(3) .n{color:var(--green)}.track div:nth-of-type(4) .n{color:var(--rose)}
+.track .n{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:22px;line-height:1;margin-right:6px;font-variant-numeric:tabular-nums}
+.track .k{font-size:14px;color:var(--mute)}
+.track p{flex-basis:100%;margin:0;font-size:13px;color:var(--mute)}
+.count{color:var(--mute);margin:0 0 10px;font-size:14px}
+#count{white-space:nowrap}
+#jump{font-weight:600;color:var(--accent);margin-left:10px;white-space:nowrap;text-decoration:none}
+#jump:hover{text-decoration:underline}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--sun)}100%{box-shadow:0 0 0 0 transparent}}
+.tableCard.flash{animation:flash 1.2s ease-out}
+@media(prefers-reduced-motion:reduce){.tableCard.flash{animation:none}}
+.tableCard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover td{background:color-mix(in srgb,var(--sunk) 55%,transparent)}
+tbody tr:last-child td{border-bottom:0}
+td.amt,th.amt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+td.due{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.grp td{padding:0!important;border-bottom:1px solid var(--line)}
+tr.grp button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-weight:600;font-size:15px}
+tr.grp button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+tr.grp.g-US td{background:var(--blue1)!important}tr.grp.g-US button{color:var(--accent)}
+tr.grp.g-ST td{background:var(--sunSoft)!important}tr.grp.g-ST button{color:var(--amber)}
+tr.grp .chev{display:inline-block;transition:transform .2s;font-size:12px}
+tr.grp[aria-expanded=false] .chev{transform:rotate(-90deg)}
+tr.grp .hint{margin-left:auto;font-weight:500;font-size:13px;color:var(--mute)}
+tr.grp .cnt{color:var(--mute);font-weight:500}
+.left{display:block;font-size:13px;color:var(--mute)}
+.left.urgent{color:var(--hot);font-weight:600}
+.name a{font-weight:600;text-decoration:none}
+.name a:hover{text-decoration:underline;text-underline-offset:3px}
+.name a::after{content:" ↗";color:var(--mute);font-weight:400;font-size:13px}
+.note{display:block;color:var(--mute);font-size:14px;margin-top:3px;max-width:62ch}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap;vertical-align:1px}
+.p-n{background:var(--okBg);color:var(--ok)}.p-y{background:var(--esBg);color:var(--es)}.p-q{background:var(--qBg);color:var(--q)}
+.where{background:var(--qBg);color:var(--q);margin-left:6px}
+.stsel{width:auto;min-width:140px;min-height:38px;padding:6px 30px 6px 10px;font-size:14px}
+.stsel.on{border-color:var(--accent);background-color:var(--accentSoft)}
+tr.done td .name a,tr.done .name a{color:var(--mute)}
+.more{margin-top:16px}
+.small{font-size:13px;color:var(--mute);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.step{padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.step h3{margin-bottom:8px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.step:nth-child(2) .ico{background:var(--mint);color:var(--green)}.step:nth-child(3) .ico{background:var(--sunSoft);color:var(--amber)}
+.ico{width:36px;height:36px;border-radius:10px;background:var(--accentSoft);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.plan{padding:26px;display:flex;flex-direction:column}
+.plan.pro{border:2px solid var(--accent);box-shadow:0 12px 30px rgba(29,78,216,.15)}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--accentSoft);color:var(--accent);margin-left:8px;vertical-align:3px}
+.price{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:40px;letter-spacing:-.03em;margin:10px 0 0}
+.price small{font:500 15px Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;flex:1}
+.plan li{padding:7px 0 7px 26px;position:relative;font-size:15px}
+.plan li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.join{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border:0}
+.join .sub{color:#dbe6ff}.join h2{color:#fff}.join label{color:#fff}
+.join .btn.blue{background:var(--sun);color:#1f2937}
+.join .done{background:rgba(255,255,255,.12);color:#fff}
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,40px)}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.form .full{grid-column:1/-1}
+.done{display:none;margin-top:14px;padding:14px;border-radius:10px;background:var(--sunk);font-size:15px}
+.done.show{display:block}
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--mute);font-weight:400;font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--mute);max-width:68ch}
+.profile{margin:20px 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.profile summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.profile summary::-webkit-details-marker{display:none}
+.profile summary h3{font-size:16px}
+.profile summary span{color:var(--mute);font-size:14px;margin-right:auto}
+.profile summary b{font-size:14px;color:var(--accent);font-weight:600}
+.profile[open] summary b::after{content:" ▴"}.profile:not([open]) summary b::after{content:" ▾"}
+.pBody{padding:4px 18px 18px;border-top:1px solid var(--line)}
+.pRow{display:grid;grid-template-columns:140px minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ck{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer;margin:0;font-weight:500}
+.ck input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--accent)}
+.ck:has(input:checked){border-color:var(--accent);background:var(--accentSoft)}
+.pFoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px;font-size:14px;color:var(--mute)}
+.pMsg{flex-basis:100%;color:var(--green);font-weight:600;min-height:1em}
+.pMsg:empty{display:none}
+.pFoot label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:500;color:var(--ink)}
+.pFoot label input{width:16px;height:16px;min-height:0;accent-color:var(--accent)}
+.why{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.why span{font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--accentSoft);color:var(--accent)}
+.why span.warn{background:var(--qBg);color:var(--q)}
+.cal{display:block;font-size:13px;color:var(--accent);text-decoration:none;margin-top:2px}
+.cal:hover{text-decoration:underline}
+.tools2{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.panel{flex-basis:100%;border-top:1px solid var(--line);padding-top:12px}
+.panel textarea{width:100%;min-height:86px;font:13px/1.45 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.panel .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.essays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.essay{padding:18px}
+.essay p{margin:6px 0 10px;color:var(--mute);font-size:14px}
+.essay textarea{width:100%;min-height:150px;font:15px/1.55 Inter,sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.essay .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--mute)}
+.essayTips{margin:14px 0 0;padding-left:20px;color:var(--mute);max-width:75ch}
+.essayTips li{margin:4px 0}
+.counsel{margin-top:20px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.counsel p{margin:0;color:var(--mute);flex:1;min-width:240px}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:20px}
+.cat{all:unset;box-sizing:border-box;cursor:pointer;padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px;transition:transform .12s,border-color .12s}
+.cat:hover{transform:translateY(-2px);border-color:var(--accent)}
+.cat:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cat b{font-family:"Inter Tight",sans-serif;font-size:16px}
+.cat span{font-size:13px;color:var(--mute)}
+.cat:nth-child(4n+1){border-top:3px solid #3b82f6}.cat:nth-child(4n+2){border-top:3px solid #f97316}.cat:nth-child(4n+3){border-top:3px solid #16a34a}.cat:nth-child(4n+4){border-top:3px solid #e11d48}
+.p-o{background:var(--sunSoft);color:var(--amber);margin-left:6px}
+.trustGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:24px}
+.trustGrid .card{padding:24px}
+.trustGrid ul{margin:12px 0 0;padding-left:20px}
+.trustGrid li{margin:6px 0;font-size:15px}
+.founder{display:flex;gap:16px;align-items:flex-start}
+.avatar{flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#f59e0b);color:#fff;display:grid;place-items:center;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:20px}
+.founder p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.essayWrap summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.essayWrap summary::-webkit-details-marker{display:none}
+.essayWrap summary .btn::after{content:" ▾"}.essayWrap[open] summary .btn::after{content:" ▴"}
+.fine{font-size:13px;color:var(--mute);margin:12px 0 0}
+@media(max-width:1000px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.trustGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{border-top:1px solid var(--line);padding-block:32px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer p{margin:4px 0;max-width:60ch}
+footer b{color:var(--ink)}
+@media(max-width:900px){.heroGrid,.join{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .q{grid-column:1/-1}.steps{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0;padding-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:400px){.logo{font-size:15px}header.top .btn{padding:7px 10px;font-size:13px}}
+@media(max-width:700px){.pRow{grid-template-columns:minmax(0,1fr)}.essays{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.finder{grid-template-columns:minmax(0,1fr)}.plans,.form{grid-template-columns:minmax(0,1fr)}.months{grid-template-columns:repeat(4,minmax(0,1fr));height:auto;row-gap:20px}.mo{height:140px}.nav{display:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line)}.stack tr.grp{display:block;padding:0}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:4px 0;text-align:right}.stack tr.grp td{display:block;text-align:left}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left;flex:none}.stack td.name{display:block;text-align:left;padding-bottom:6px}.stack td.name::before,.stack tr.grp td::before{display:none}.stack td.due{display:flex}.stack .left{display:inline;margin-left:6px}tbody tr:last-child{border-bottom:0}}
+@media(prefers-reduced-motion:reduce){.bar,.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><span class="mark" aria-hidden="true">S</span>Scholarship Scout</a>
+  <nav class="nav" aria-label="Main"><a href="#list">Scholarships</a><a href="#tracker">Tracker</a><a href="#trust">Why trust us</a><a href="#pro">Pro</a><a href="#faq">FAQ</a></nav>
+  <a class="btn sm" href="#join">Get the weekly list</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap heroGrid">
+  <div>
+    <h1>Find scholarships you can <em>actually win</em>, before the deadline passes.</h1>
+    <p class="sub">500+ national and state scholarships for high school seniors, sorted by deadline, with direct links and a free tracker for everything you apply to.</p>
+    <form class="finder" id="finder">
+      <div><label for="state">Your state</label><select id="state"></select></div>
+      <div><label for="q0">Interest (optional)</label><input id="q0" type="search" placeholder="e.g. nursing" autocomplete="off"></div>
+      <button class="btn blue" type="submit">Show scholarships</button>
+    </form>
+    <div class="trust"><span>100% free</span><span>No account needed</span><span>No spam, we never sell your info</span><span>All 50 states + DC, updated weekly</span></div>
+  </div>
+  <aside class="card soon" aria-labelledby="soonT">
+    <div class="soonHead"><h3 id="soonT">Due soon</h3><span id="soonScope">National</span></div>
+    <ol id="soonList"><li><span></span><span class="small">Loading…</span><span></span></li></ol>
+  </aside>
+</div></section>
+
+<div class="wrap" style="margin-top:28px"><div class="stats" id="stats"></div></div>
+
+<section aria-labelledby="catT" style="padding-bottom:0"><div class="wrap">
+  <h2 id="catT">Browse by category</h2>
+  <div class="cats" id="cats">
+    <button type="button" class="cat" data-cat="noessay"><b>No essay</b><span>Apply in minutes</span></button>
+    <button type="button" class="cat" data-cat="soon"><b>Due in 30 days</b><span>Don't miss these</span></button>
+    <button type="button" class="cat" data-cat="big"><b>$10,000+</b><span>The biggest awards</span></button>
+    <button type="button" class="cat" data-cat="q:first-gen"><b>First-generation</b><span>First in your family</span></button>
+    <button type="button" class="cat" data-cat="q:women"><b>Women</b><span>For female students</span></button>
+    <button type="button" class="cat" data-cat="q:business"><b>Business &amp; finance</b><span>Future business majors</span></button>
+    <button type="button" class="cat" data-cat="q:stem"><b>STEM</b><span>Science, tech, engineering</span></button>
+    <button type="button" class="cat" data-cat="q:nursing"><b>Nursing &amp; health</b><span>Future healthcare workers</span></button>
+    <button type="button" class="cat" data-cat="q:art"><b>Arts &amp; creative</b><span>Art, music, film, writing</span></button>
+    <button type="button" class="cat" data-cat="q:ffa"><b>FFA &amp; agriculture</b><span>Farm, 4-H and ag</span></button>
+    <button type="button" class="cat" data-cat="q:christian"><b>Faith-based</b><span>Church and Christian college</span></button>
+    <button type="button" class="cat" data-cat="q:need"><b>Financial need</b><span>Need-based awards</span></button>
+  </div>
+</div></section>
+
+<section aria-labelledby="calT"><div class="wrap">
+  <div class="chartHead"><h2 id="calT">When the money is due</h2><p><span style="color:#ea580c;font-weight:600">Orange</span> = due within 30 days. Select a month to filter the list.</p></div>
+  <div class="months" id="months"></div>
+</div></section>
+
+<section id="list" style="padding-top:0"><div class="wrap">
+  <div class="listHead"><h2 id="listT">Scholarships</h2><p id="issueLine"></p></div>
+  <details class="profile" id="profile">
+    <summary><h3>Get matched to your profile</h3><span id="pSummary">Add your GPA, major and background to see what fits you best.</span><b>Edit profile</b></summary>
+    <div class="pBody">
+      <div class="pRow">
+        <div><label for="pGpa">GPA (unweighted)</label><input id="pGpa" inputmode="decimal" placeholder="e.g. 3.6"></div>
+        <div><label for="pMajor">Planned major</label><select id="pMajor"><option value="">Undecided / any</option><option value="business">Business, finance, economics</option><option value="stem">Engineering, math, science</option><option value="cs">Computer science, IT</option><option value="health">Nursing, health, medicine</option><option value="edu">Education, teaching</option><option value="arts">Art, music, film, design</option><option value="writing">English, journalism, communications</option><option value="ag">Agriculture, environment</option><option value="law">Law, government, politics</option><option value="trade">Trade or technical school</option></select></div>
+        <div><label for="pState2">State</label><select id="pState2"></select></div>
+      </div>
+      <div class="checks" id="pChecks"></div>
+      <div class="pFoot">
+        <button class="btn blue" type="button" id="pApply">Update my matches</button>
+        <label><input type="checkbox" id="pOnly"> Hide scholarships I likely don't qualify for</label>
+        <span class="pMsg" id="pMsg" role="status" aria-live="polite"></span>
+        <span>Saved on this device only. Matching uses each scholarship's listed eligibility, so always confirm on the provider's page.</span>
+      </div>
+    </div>
+  </details>
+  <div class="tools">
+    <div class="q"><label for="q">Search</label><input id="q" type="search" placeholder="Try nursing, first-generation, business" autocomplete="off"></div>
+    <div><label for="fEssay">Essay</label><select id="fEssay"><option value="all">Any</option><option value="n">No essay</option><option value="y">Essay required</option><option value="?">Not listed</option></select></div>
+    <div><label for="fMin">Award</label><select id="fMin"><option value="0">Any amount</option><option value="1000">$1,000+</option><option value="5000">$5,000+</option><option value="10000">$10,000+</option><option value="25000">$25,000+</option></select></div>
+    <div><label for="fScope">Show</label><select id="fScope"><option value="both">National + state</option><option value="state">State only</option><option value="us">National only</option></select></div>
+    <div><label for="fSort">Sort by</label><select id="fSort"><option value="d">Deadline</option><option value="m">Best match</option><option value="v">Biggest award</option><option value="n">Name</option></select></div>
+  </div>
+  <div class="chips" id="chips">
+    <button class="chip" type="button" data-c="soon" aria-pressed="false">Due in 30 days</button>
+    <button class="chip" type="button" data-c="open" aria-pressed="false">Has a set deadline</button>
+    <button class="chip" type="button" data-c="later" aria-pressed="false">Opening soon</button>
+    <button class="chip" type="button" data-c="mine" aria-pressed="false">My list</button>
+    <button class="chip" type="button" data-c="easy" aria-pressed="false">Easy wins</button>
+    <button class="chip" type="button" id="clearMonth" hidden aria-pressed="true">Month ×</button>
+    <button class="chip" type="button" id="clearCat" hidden aria-pressed="true">Category ×</button>
+  </div>
+  <div class="track" id="tracker">
+    <h3>My tracker</h3>
+    <div><span class="n" id="tSaved">0</span><span class="k">want to apply</span></div>
+    <div><span class="n" id="tApplied">0</span><span class="k">applied</span></div>
+    <div><span class="n" id="tWon">0</span><span class="k">won</span></div>
+    <div><span class="n" id="tMoney">$0</span><span class="k">applied for</span></div>
+    <p id="trackNote">Set a status on any scholarship. Your tracker is saved in this browser on this device.</p>
+    <div class="tools2">
+      <button class="btn line sm" type="button" id="copyBtn">Copy my list</button>
+      <button class="btn line sm" type="button" id="parentBtn">Copy progress for a parent</button>
+      <button class="btn line sm" type="button" id="moveBtn" aria-expanded="false" aria-controls="movePanel">Back up or move to another device</button>
+    </div>
+    <div class="panel" id="movePanel" hidden>
+      <label for="moveOut">Your backup code (copy it and paste it on your other device)</label>
+      <textarea id="moveOut" readonly></textarea>
+      <div class="row"><button class="btn line sm" type="button" id="moveCopy">Copy code</button></div>
+      <label for="moveIn" style="margin-top:14px">Restore from a code</label>
+      <textarea id="moveIn" placeholder="Paste a backup code here"></textarea>
+      <div class="row"><button class="btn sm" type="button" id="moveRestore">Restore my tracker</button></div>
+    </div>
+  </div>
+  <p class="count"><span id="count" aria-live="polite">Loading scholarships…</span><a href="#" id="jump" hidden></a></p>
+  <div class="tableCard"><div class="scroll"><table class="stack">
+    <thead><tr><th>Scholarship</th><th class="amt">Amount</th><th>Deadline</th><th>Essay</th><th>My status</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div></div>
+  <button class="btn line more" type="button" id="moreBtn" hidden>Show more</button>
+  <p class="small">"Not listed" means the source didn't say whether an essay is required. Details change, so confirm on the provider's page before applying. Never pay to apply for a scholarship. Found a broken link? <a href="#" id="reportLink">Let us know</a>.</p>
+</div></section>
+
+<section style="background:var(--blue1)"><div class="wrap">
+  <h2>How Scholarship Scout works</h2>
+  <div class="steps">
+    <div class="step"><div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><h3>We research every week</h3><p>National awards plus state and local foundations for all 50 states and DC, checked and updated weekly.</p></div>
+    <div class="step"><div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div><h3>You filter in seconds</h3><p>Pick your state, then narrow by essay, amount or deadline. Expired scholarships disappear on their own.</p></div>
+    <div class="step"><div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div><h3>You track what you applied to</h3><p>Mark each one as want to apply, applied, won or not selected, and see your totals at a glance.</p></div>
+  </div>
+</div></section>
+
+<section id="trust"><div class="wrap">
+  <h2>Why you can trust this list</h2>
+  <div class="trustGrid">
+    <div class="card">
+      <h3>How we vet every scholarship</h3>
+      <ul>
+        <li>No application fees, ever. A scholarship that charges you to apply is a red flag, so it never makes the list.</li>
+        <li>It has to accept high school seniors and have a real deadline or a posted opening date.</li>
+        <li>Every listing links to the provider or a reputable listing page, and expired ones are removed every week.</li>
+        <li>Drawings run by companies that may email you offers are labeled <span class="pill p-o">May send offers</span> so you can decide.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="founder">
+        <span class="avatar" aria-hidden="true">A</span>
+        <div><h3>Built by a senior, for seniors</h3>
+        <p>I'm Anish, a high school senior in New Jersey. I spent weeks digging through ad-filled scholarship sites for myself, so I built the clean list I wished I had. No account, no spam, and I never sell your information.</p></div>
+      </div>
+      <p class="fine">Spot a scam: never pay to apply, never give your Social Security or bank number on a first application, and be wary of anyone who "guarantees" money.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="essays" style="padding-top:0"><div class="wrap">
+  <details class="essayWrap card" style="padding:22px">
+  <summary><div><h2>Essay bank</h2>
+  <p class="sub" style="margin-top:6px">Most scholarship essays ask the same six questions. Write a strong answer to each once, then adapt it.</p></div><span class="btn line sm">Open essay bank</span></summary>
+  <ul class="essayTips">
+    <li>Open with a specific moment, not a quote or a dictionary definition.</li>
+    <li>Show one change in you: what happened, what you did, what you learned.</li>
+    <li>Trim to the word limit every time, and name the scholarship's mission in your last paragraph.</li>
+  </ul>
+  <div class="essays" id="essayGrid"></div>
+  <p class="small">Drafts save automatically in this browser on this device. Write your own essays; scholarship committees can disqualify copied or AI-written work.</p>
+  </details>
+</div></section>
+
+<section id="pro" style="background:var(--sunSoft)"><div class="wrap">
+  <h2>Free for everyone. Pro if you want a person helping.</h2>
+  <p class="sub">Every tool on this site is free. Scout Pro adds hands-on help: we do the matching, reminding and research for you.</p>
+  <div class="plans">
+    <div class="card plan">
+      <h3>Free</h3>
+      <div class="price">$0</div>
+      <ul><li>The full searchable list, with profile matching</li><li>Tracker, calendar reminders and essay bank</li><li>Weekly email with new and due-soon scholarships</li></ul>
+      <a class="btn line" href="#join">Get the weekly list</a>
+    </div>
+    <div class="card plan pro">
+      <h3>Scout Pro <span class="badge">Founding spots</span></h3>
+      <div class="price">$5 <small>/ month, or $20 for the rest of senior year</small></div>
+      <ul><li>Your matched list emailed to you every week</li><li>Deadline reminders by email or text, 7 days and 1 day out</li><li>Research on your own high school, town and county awards</li><li>Feedback on your essay drafts</li><li>A weekly progress report for your parents</li></ul>
+      <button class="btn" type="button" id="proBtn">Reserve a founding spot</button>
+      <p class="fine">Nothing is charged to reserve. No automatic renewals, and you can cancel with one email. Pro never applies for you and never guarantees money; it saves you time.</p>
+      <div class="done" id="proDone" role="status"></div>
+    </div>
+  </div>
+  <div class="card counsel">
+    <h3>For school counselors</h3>
+    <p>Share one link with your whole senior class. Ask us about a school plan with a custom list for your district.</p>
+    <a class="btn line sm" href="#" id="counselBtn">Contact us</a>
+  </div>
+</div></section>
+
+<section id="join"><div class="wrap">
+  <div class="card join">
+    <div>
+      <h2>Get the weekly list</h2>
+      <p class="sub">Every Monday: scholarships due soon, the biggest new awards and what's new in your state. Free, and you can unsubscribe any time.</p>
+    </div>
+    <div>
+      <form class="form" id="signup" novalidate>
+        <div><label for="fName">First name</label><input id="fName" autocomplete="given-name" required></div>
+        <div><label for="fWho">I am a</label><select id="fWho"><option>High school senior</option><option>High school junior</option><option>Parent</option><option>School counselor</option></select></div>
+        <div class="full"><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required></div>
+        <button class="btn blue full" type="submit">Join the list</button>
+      </form>
+      <div class="done" id="done" role="status"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+  <h2 style="margin-bottom:12px">Questions</h2>
+  <details><summary>Who runs this?</summary><p>Scholarship Scout is run by Anish, a high school senior in New Jersey who went through the scholarship search himself and wanted one clean list instead of a dozen ad-filled sites.</p></details>
+  <details><summary>Is this every scholarship in the country?</summary><p>No site has every one. There are hundreds of thousands, and many are offered only through a single high school. We cover national awards anyone can apply to and statewide and regional ones for every state, and we add more each week. Ask your school counselor about local awards too.</p></details>
+  <details><summary>Is it really free?</summary><p>Yes. The list, the tracker and the weekly email are free, with no account needed. Scout Pro is optional.</p></details>
+  <details><summary>What do you do with my information?</summary><p>Nothing you enter on this site leaves your device: your profile, tracker and essay drafts stay in your browser. If you join the weekly list, we use your email only to send it. We never sell or share it, and you can unsubscribe any time.</p></details>
+  <details><summary>What does "May send offers" mean?</summary><p>Some no-essay drawings are run by companies that use them to find students to market to. They're legitimate, but you may get emails from them. Consider using a separate email for scholarship sign-ups.</p></details>
+  <details><summary>Where is my tracker saved?</summary><p>In your browser on the device you're using. It stays when you come back, but it won't appear on another device, and clearing your browser data erases it. Use "Copy my list" to keep a backup.</p></details>
+  <details><summary>Do you apply for me?</summary><p>No. You apply on the provider's own site. We find, check and organize.</p></details>
+  <details><summary>Are you connected to these scholarships?</summary><p>No. We're independent and not paid by any provider. Some no-essay scholarships are run by companies that may email you offers.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><b>Scholarship Scout</b><p>Independent and student-run. Not affiliated with any scholarship provider.</p></div>
+  <div><p>Contact: <span id="contact"></span></p><p>Details are checked weekly but can change without notice.</p></div>
+</div></footer>
+
+<script>
+{
+const CONTACT = "scholarshipscoutus@gmail.com";
+const ISSUE = {num:1, date:"2026-11-30"};
+const STATES = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington, DC",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//.test(u) ? u : "#";
+const day = s => new Date(s + "T12:00:00");
+const today = new Date(); today.setHours(12,0,0,0);
+const left = d => Math.round((day(d) - today) / 864e5);
+const fmt = d => day(d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const money = v => v >= 1e6 ? "$" + (v/1e6).toFixed(1) + "M" : v >= 1000 ? "$" + Math.round(v/1000) + "K" : "$" + v;
+const OFFERS = /(niche|barbizon|christian connector|catholic college|protestant faith|cirkled in|ascent|too cool to pay|scholarships360|be bold|bold\.org|college raptor|around the corner|instascholarship|tiktok scholarship|youtube scholarship|top ten list|i have a dream|bold points|christian college scholarship|scholarshipowl|sallie)/i;
+const ESSAY = {n:["No essay","p-n"],y:["Essay","p-y"],"?":["Not listed","p-q"]};
+const STATUS = [["","Not started"],["want","Want to apply"],["applied","Applied"],["won","Won"],["no","Not selected"]];
+const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+const keyOf = x => x.s + "|" + x.n;
+
+// ----- profile matching -----
+const ATTR = [
+ ["female","Female",/\b(women|woman|female|girls?|daughters?)\b/i,1],
+ ["black","Black / African American",/\b(black|african[- ]american|african heritage|african descent)\b/i,1],
+ ["hispanic","Hispanic / Latino",/\b(hispanic|latin[oax]s?|latinx|latino-heritage)\b/i,1],
+ ["asian","Asian / Pacific Islander",/\b(asian|pacific islander|indian origin|asian-indian|indian-american|south asian|korean ancestry)\b/i,1],
+ ["native","Native American / Alaska Native",/\b(native american|alaska native|indigenous|tribes?|tribal|choctaw|native hawaiian|first nations|two-spirit)\b/i,1],
+ ["lgbtq","LGBTQ+",/\b(lgbt\w*|two-spirit)\b/i,1],
+ ["firstgen","First-generation",/first[- ]gen/i,0],
+ ["need","Financial need",/\b(need|low-income|pell|limited resources|income)\b/i,0],
+ ["disability","Disability",/\b(disabilit\w*|blind|epilepsy|visually impaired)\b/i,1],
+ ["military","Military family",/\b(military|veterans?|navy|armed services|service members)\b/i,1],
+ ["foster","Foster care",/\bfoster\b/i,1],
+ ["ffa","FFA / 4-H",/\b(ffa|4-h)\b/i,1],
+ ["scout","Scouts",/\b(eagle scouts?|girl scouts?|scouts of america|bsa)\b/i,1],
+ ["athlete","Athlete",/\b(athletes?|sports?|golf|soccer|softball|track|basketball|tennis|bowling|varsity|cross[- ]country)\b/i,0],
+ ["faith","Christian / faith",/\b(christian|catholic|church|methodist|baptist|faith|protestant|pastor)\b/i,0],
+ ["artist","Arts / creative",/\b(art|artists?|artwork|music|creative|design|film|screenplay|writing)\b/i,0]
+];
+const MAJOR = {business:/\b(business|finance|financial|economics|accounting|entrepreneur)/i,stem:/\b(stem|engineering|math|science|chemistry|physics|biology)/i,cs:/\b(computer|technology|it degree|cyber|stem)/i,health:/\b(nursing|nurse|health|medical|medicine|pre-med|healthcare|dental|hygiene|pharmacy|caregiver|cna|biomedical)/i,edu:/\b(education|teach\w*)/i,arts:/\b(art|music|film|design|creative|performing)/i,writing:/\b(english|journalism|writing|communications|history)/i,ag:/\b(agricultur\w*|environment\w*|natural resources|wildlife|farm\w*|dairy|livestock)/i,law:/\b(law|government|politic\w*|public service)/i,trade:/\b(trade|technical|vocational|apprentice\w*|cna|construction)/i};
+let PROFILE = {}; try { PROFILE = JSON.parse(store.get("scout-profile") || "{}") || {}; } catch (e) { PROFILE = {}; }
+const saveProfile = () => store.set("scout-profile", JSON.stringify(PROFILE));
+const hasProfile = () => !!(PROFILE.gpa || PROFILE.major || (PROFILE.tags || []).length);
+const minGpa = x => { const r = (x.w + " " + x.n).match(/(\d\.\d{1,2})\s*[–-]\s*\d\.\d{1,2}\s*gpa/i); if (r) return parseFloat(r[1]); const m = (x.w + " " + x.n).match(/(\d\.\d{1,2})\+?\s*(?:unweighted\s*|core\s*)?gpa|gpa\s*(?:of\s*)?(\d\.\d{1,2})/i); return m ? parseFloat(m[1] || m[2]) : 0; };
+const matchInfo = x => {
+  const txt = x.n + " " + x.w, tags = PROFILE.tags || [], why = [], miss = [];
+  let score = 0;
+  ATTR.forEach(([k,lab,re,strict]) => { if (!re.test(txt)) return; if (tags.includes(k)) { why.push(lab); score += strict ? 4 : 2; } else if (strict) miss.push(lab); });
+  if (PROFILE.major && MAJOR[PROFILE.major] && MAJOR[PROFILE.major].test(txt)) { why.push("Your major"); score += 3; }
+  const g = minGpa(x), my = parseFloat(PROFILE.gpa);
+  if (g && my) { if (my >= g) { why.push(g.toFixed(1) + " GPA ✓"); score += 0.3; } else miss.push("Needs " + g.toFixed(1) + " GPA"); }
+  if (x.s !== "US") score += 1;
+  if (x.e === "n") score += 0.5;
+  return {score: score - miss.length * 5, why, miss, ok: miss.length === 0};
+};
+
+$("contact").textContent = CONTACT;
+$("issueLine").textContent = "Updated " + fmt(ISSUE.date);
+const sel = $("state");
+sel.innerHTML = "<option value=''>Select your state</option>" + Object.keys(STATES).sort((a,b)=>STATES[a].localeCompare(STATES[b])).map(k => "<option value='" + k + "'>" + esc(STATES[k]) + "</option>").join("");
+sel.value = "";
+
+let CAT = null, ALL = [], shown = 200, chip = "", month = "", COLLAPSE = {US:false, ST:false};
+let TRACK = {}; try { TRACK = JSON.parse(store.get("scout-track") || "{}") || {}; } catch (e) { TRACK = {}; }
+const saveTrack = () => store.set("scout-track", JSON.stringify(TRACK));
+const state = () => sel.value;
+
+const base = () => ALL.filter(x => !x.d || left(x.d) >= 0).filter(x => {
+  const sc = $("fScope").value, st = state();
+  if (sc === "us") return x.s === "US";
+  if (sc === "state") return st ? x.s === st : x.s !== "US";
+  return x.s === "US" || (st ? x.s === st : false);
+});
+
+const filtered = () => {
+  const q = $("q").value.trim().toLowerCase(), e = $("fEssay").value, min = +$("fMin").value;
+  const L = base().filter(x => {
+    if (e !== "all" && x.e !== e) return false;
+    if (min && x.v < min) return false;
+    if (q && !(x.n + " " + x.w + " " + (STATES[x.s] || "national")).toLowerCase().includes(q)) return false;
+    if (chip === "soon" && !(x.d && left(x.d) <= 30)) return false;
+    if (chip === "open" && !x.d) return false;
+    if (chip === "later" && x.d) return false;
+    if (chip === "mine" && !TRACK[keyOf(x)]) return false;
+    if (CAT && !CAT.re.test(x.n + " " + x.w)) return false;
+    if (chip === "easy" && !(x.e === "n" && matchInfo(x).ok)) return false;
+    if (PROFILE.only && hasProfile() && !matchInfo(x).ok) return false;
+    if (month && !(x.d && x.d.slice(0,7) === month)) return false;
+    return true;
+  });
+  const s = $("fSort").value;
+  const cmp = (a,b) => s === "m" ? (matchInfo(b).score - matchInfo(a).score) || ((a.d||"9999").localeCompare(b.d||"9999")) : s === "v" ? b.v - a.v : s === "n" ? a.n.localeCompare(b.n) : ((a.d||"9999") + a.n).localeCompare((b.d||"9999") + b.n);
+  return L.filter(x => x.s === "US").sort(cmp).concat(L.filter(x => x.s !== "US").sort(cmp));
+};
+
+const renderSoon = () => {
+  const st = state();
+  const L = ALL.filter(x => x.d && left(x.d) >= 0 && (x.s === "US" || x.s === st)).sort((a,b) => a.d.localeCompare(b.d) || b.v - a.v).slice(0,5);
+  $("soonScope").textContent = st ? "National + " + STATES[st] : "National";
+  $("soonList").innerHTML = L.map(x => {
+    const d = day(x.d), l = left(x.d);
+    return "<li><span class='date'><b>" + d.getDate() + "</b><span>" + d.toLocaleDateString("en-US",{month:"short"}).toUpperCase() + "</span></span>" +
+      "<span><a href='" + esc(safeUrl(x.u)) + "' target='_blank' rel='noopener'>" + esc(x.n) + "</a><small>" + (l === 0 ? "Due today" : l === 1 ? "1 day left" : l + " days left") + (x.s !== "US" ? " · " + esc(STATES[x.s]) : "") + "</small></span>" +
+      "<span class='amt'>" + esc(x.v ? money(x.v) : x.a) + "</span></li>";
+  }).join("") || "<li><span></span><span class='small'>Nothing due soon.</span><span></span></li>";
+};
+
+const renderStats = () => {
+  const B = base(), st = state();
+  const nat = B.filter(x => x.s === "US").length, loc = B.filter(x => x.s !== "US").length;
+  const total = B.reduce((t,x) => t + x.v, 0);
+  const items = [[nat, "national scholarships"], [st ? loc : Object.keys(STATES).length, st ? "just for " + STATES[st] : "states + DC covered"], [B.filter(x => x.e === "n").length, "need no essay"], [money(total) + "+", "in listed awards"]];
+  $("stats").innerHTML = items.map(s => "<div><b>" + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></div>").join("");
+  $("listT").textContent = st ? "Scholarships for " + STATES[st] + " seniors" : "National scholarships";
+};
+
+const renderMonths = () => {
+  const B = base().filter(x => x.d), byM = {}, keys = [];
+  const start = new Date(today.getFullYear(), today.getMonth(), 1);
+  for (let i = 0; i < 9; i++) { const d = new Date(start.getFullYear(), start.getMonth() + i, 1); keys.push(d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0")); }
+  keys.forEach(k => byM[k] = {v:0,c:0});
+  B.forEach(x => { const k = x.d.slice(0,7); if (byM[k]) { byM[k].v += x.v; byM[k].c++; } });
+  if (byM[keys[0]].c === 0) keys.shift(); else keys.pop();
+  const soonD = new Date(today); soonD.setDate(soonD.getDate() + 30);
+  const soonKey = soonD.getFullYear() + "-" + String(soonD.getMonth()+1).padStart(2,"0");
+  const max = Math.max(1, ...keys.map(k => byM[k].v));
+  $("months").innerHTML = keys.map((k,i) => {
+    const m = byM[k], d = new Date(k + "-15T12:00:00");
+    const h = Math.max(3, Math.round(m.v / max * 100));
+    return "<button type='button' class='mo" + (k <= soonKey ? " hot" : "") + "' data-m='" + k + "' aria-pressed='" + (month === k) + "' aria-label='" + esc(d.toLocaleDateString("en-US",{month:"long"}) + ": " + m.c + " scholarships") + "'>" +
+      "<span class='v'>" + (m.v ? money(m.v) : "–") + "</span><span class='bar' style='height:" + h + "%'></span>" +
+      "<span class='l'>" + d.toLocaleDateString("en-US",{month:"short"}) + (d.getMonth() === 0 || i === 0 ? " " + d.getFullYear() : "") + "</span><span class='c'>" + m.c + " due</span></button>";
+  }).join("");
+};
+
+const renderTrack = () => {
+  const by = k => ALL.filter(x => TRACK[keyOf(x)] === k);
+  const applied = by("applied").concat(by("won"), by("no"));
+  $("tSaved").textContent = by("want").length;
+  $("tApplied").textContent = applied.length;
+  $("tWon").textContent = by("won").length;
+  $("tMoney").textContent = money(applied.reduce((t,x) => t + x.v, 0));
+};
+
+const whyHtml = x => {
+  if (!hasProfile()) return "";
+  const m = matchInfo(x);
+  if (!m.why.length && !m.miss.length) return "";
+  return "<span class='why'>" + m.why.map(w => "<span>" + esc(w) + "</span>").join("") + m.miss.map(w => "<span class='warn'>" + esc(w.startsWith("Needs") ? w : "For " + w) + "</span>").join("") + "</span>";
+};
+const ymd = d => d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+const calUrl = x => {
+  const d = day(x.d), n = new Date(d); n.setDate(n.getDate() + 1);
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Scholarship deadline: " + x.n) + "&dates=" + ymd(d) + "/" + ymd(n) + "&details=" + encodeURIComponent(x.a + " · " + x.w + "\nApply: " + x.u + "\n\nFrom Scholarship Scout");
+};
+const renderRows = () => {
+  const L = filtered();
+  const nNat = L.filter(x => x.s === "US").length, nSt = L.length - nNat;
+  $("count").textContent = L.length ? L.length + " scholarship" + (L.length === 1 ? "" : "s") : "";
+  const jb = $("jump"); jb.hidden = !(nNat && nSt); if (nSt) jb.textContent = "Jump to " + (STATES[state()] || "state") + " scholarships ↓";
+  let lastG = "";
+  $("rows").innerHTML = L.length ? L.slice(0, shown).map(x => {
+    const g = x.s === "US" ? "US" : "ST";
+    let head = "";
+    if (g !== lastG) { lastG = g; const c = COLLAPSE[g]; head = "<tr class='grp g-" + g + "' aria-expanded='" + !c + "'><td colspan='5'><button type='button' data-g='" + g + "' aria-expanded='" + !c + "'><span class='chev' aria-hidden='true'>▼</span>" + (g === "US" ? "National scholarships" : esc(STATES[x.s] || "State") + " scholarships") + " <span class='cnt'>" + (g === "US" ? nNat : nSt) + "</span><span class='hint'>" + (c ? "Show" : "Hide") + "</span></button></td></tr>"; }
+    if (COLLAPSE[g]) return head;
+    const k = keyOf(x), cur = TRACK[k] || "";
+    let due, lt = "", urgent = false;
+    if (x.d) { const l = left(x.d); due = fmt(x.d); lt = l === 0 ? "Due today" : l === 1 ? "1 day left" : l + " days left"; urgent = l <= 21; }
+    else due = x.o || "Check site";
+    const E = ESSAY[x.e] || ESSAY["?"];
+    return head + "<tr" + (cur === "applied" || cur === "won" ? " class='done'" : "") + "><td class='name'><a href='" + esc(safeUrl(x.u)) + "' target='_blank' rel='noopener'>" + esc(x.n) + "</a>" +
+      (x.s !== "US" ? "<span class='pill where'>" + esc(x.s) + "</span>" : "") + (OFFERS.test(x.n) ? "<span class='pill p-o' title='Run by a company that may email you offers'>May send offers</span>" : "") + "<span class='note'>" + esc(x.w) + "</span>" + whyHtml(x) + "</td>" +
+      "<td class='amt' data-l='Amount'>" + esc(x.a) + "</td>" +
+      "<td class='due' data-l='Deadline'><span>" + esc(due) + (lt ? "<span class='left" + (urgent ? " urgent" : "") + "'>" + esc(lt) + "</span>" : "") + (x.d ? "<a class='cal' href='" + esc(calUrl(x)) + "' target='_blank' rel='noopener'>+ Add to calendar</a>" : "") + "</span></td>" +
+      "<td data-l='Essay'><span class='pill " + E[1] + "'>" + E[0] + "</span></td>" +
+      "<td data-l='My status'><select class='stsel" + (cur ? " on" : "") + "' data-k='" + esc(k) + "' aria-label='My status for " + esc(x.n) + "'>" + STATUS.map(o => "<option value='" + o[0] + "'" + (o[0] === cur ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select></td></tr>";
+  }).join("") : "<tr><td colspan='5'>" + (!ALL.length ? "" : chip === "mine" ? "Your list is empty. Set a status on any scholarship to add it here." : "Nothing matches. Try clearing a filter or the search.") + "</td></tr>";
+  $("moreBtn").hidden = L.length <= shown;
+  $("moreBtn").textContent = "Show " + Math.min(200, L.length - shown) + " more";
+  $("clearMonth").hidden = !month;
+  $("clearCat").hidden = !CAT; if (CAT) $("clearCat").textContent = CAT.label + " ×";
+  if (month) $("clearMonth").textContent = new Date(month + "-15T12:00:00").toLocaleDateString("en-US",{month:"long"}) + " only ×";
+};
+
+const renderAll = () => { shown = 200; renderStats(); renderSoon(); renderMonths(); renderRows(); };
+const goList = () => setTimeout(() => $("list").scrollIntoView({behavior: smooth(), block: "start"}), 120);
+
+sel.addEventListener("change", () => { month = ""; COLLAPSE = {US:false, ST:false}; renderAll(); });
+$("finder").addEventListener("submit", e => { e.preventDefault(); $("q").value = $("q0").value; shown = 200; renderRows(); goList(); });
+$("q").addEventListener("input", () => { if (CAT) { CAT = null; } });
+["q","fEssay","fMin","fScope","fSort"].forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", () => { shown = 200; if (id === "fScope") { renderStats(); renderMonths(); } renderRows(); }));
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  if (b.id === "clearMonth") { month = ""; renderMonths(); renderRows(); return; }
+  if (b.id === "clearCat") { CAT = null; renderRows(); return; }
+  chip = chip === b.dataset.c ? "" : b.dataset.c;
+  document.querySelectorAll(".chip[data-c]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.c === chip)));
+  shown = 200; renderRows();
+});
+$("months").addEventListener("click", e => {
+  const b = e.target.closest(".mo"); if (!b) return;
+  month = month === b.dataset.m ? "" : b.dataset.m;
+  chip = ""; document.querySelectorAll(".chip[data-c]").forEach(c => c.setAttribute("aria-pressed","false"));
+  shown = 200; renderMonths(); renderRows(); goList();
+});
+$("moreBtn").addEventListener("click", () => { shown += 200; renderRows(); });
+$("jump").addEventListener("click", e => { e.preventDefault(); COLLAPSE.ST = false; renderRows(); const g = document.querySelectorAll("tr.grp"); const t = g[g.length - 1]; if (t) t.scrollIntoView({behavior: smooth(), block: "start"}); });
+$("rows").addEventListener("click", e => {
+  const b = e.target.closest("tr.grp button"); if (!b) return;
+  COLLAPSE[b.dataset.g] = !COLLAPSE[b.dataset.g]; renderRows();
+  const t = document.querySelector("tr.grp.g-" + b.dataset.g + " button"); if (t) t.focus({preventScroll:true});
+});
+$("rows").addEventListener("change", e => {
+  const s = e.target.closest(".stsel"); if (!s) return;
+  if (s.value) TRACK[s.dataset.k] = s.value; else delete TRACK[s.dataset.k];
+  saveTrack(); renderTrack();
+  s.classList.toggle("on", !!s.value);
+  s.closest("tr").classList.toggle("done", s.value === "applied" || s.value === "won");
+});
+$("copyBtn").addEventListener("click", () => {
+  const lab = Object.fromEntries(STATUS);
+  const L = ALL.filter(x => TRACK[keyOf(x)]).sort((a,b) => TRACK[keyOf(a)].localeCompare(TRACK[keyOf(b)]));
+  const note = $("trackNote");
+  if (!L.length) { note.textContent = "Nothing to copy yet. Set a status on a scholarship first."; return; }
+  const txt = L.map(x => lab[TRACK[keyOf(x)]] + " | " + x.n + " | " + x.a + " | " + (x.d ? fmt(x.d) : (x.o || "Check site")) + " | " + x.u).join("\n");
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { note.textContent = "Copied " + L.length + " scholarships. Paste them into a note or spreadsheet as a backup."; })
+    .catch(() => { note.textContent = "Your browser blocked copying. Use the My list filter to see everything you've marked."; });
+});
+
+const mailto = (subject, body) => "mailto:" + CONTACT + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+$("reportLink").addEventListener("click", e => { e.preventDefault(); location.href = mailto("Broken link on Scholarship Scout", "Scholarship name:\nWhat's wrong:"); });
+$("signup").addEventListener("submit", e => {
+  e.preventDefault();
+  const done = $("done"), name = $("fName").value.trim(), email = $("fEmail").value.trim(), who = $("fWho").value, st = STATES[state()] || "(not chosen)";
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { done.textContent = "Please enter your first name and a valid email."; done.classList.add("show"); return; }
+  done.innerHTML = "";
+  const p = document.createElement("p"); p.style.margin = "0 0 10px"; p.textContent = "Almost done, " + name + ". Send this one email to confirm your spot:";
+  const a = document.createElement("a"); a.className = "btn blue"; a.style.width = "100%"; a.textContent = "Open confirmation email";
+  a.href = mailto("Join Scholarship Scout", "Name: " + name + "\nEmail: " + email + "\nI am a: " + who + "\nState: " + st + "\n\nPlease add me to the free weekly list.");
+  const t = document.createElement("p"); t.style.margin = "10px 0 0"; t.style.fontSize = "14px"; t.style.color = "var(--mute)"; t.textContent = "If nothing opens, email " + CONTACT + " with the subject “Join Scholarship Scout” and your state.";
+  done.append(p, a, t); done.classList.add("show");
+});
+$("proBtn").addEventListener("click", () => {
+  const pd = $("proDone"); pd.innerHTML = "";
+  const a = document.createElement("a"); a.className = "btn line"; a.style.width = "100%"; a.textContent = "Email to reserve";
+  a.href = mailto("Scout Pro founding spot", "Hi! I'd like to reserve a Scout Pro founding spot.\n\nName:\nState:\nGrade:\nHigh school / town:\nIntended major:\nGPA (optional):");
+  const t = document.createElement("p"); t.style.margin = "10px 0 0"; t.style.fontSize = "14px"; t.style.color = "var(--mute)"; t.textContent = "Or email " + CONTACT + " with the subject “Scout Pro”. Nothing is charged until you confirm.";
+  pd.append(a, t); pd.classList.add("show");
+});
+
+// profile UI
+$("pChecks").innerHTML = ATTR.map(([k,lab]) => "<label class='ck'><input type='checkbox' value='" + k + "'>" + esc(lab) + "</label>").join("");
+$("pState2").innerHTML = sel.innerHTML;
+const fillProfile = () => {
+  $("pGpa").value = PROFILE.gpa || ""; $("pMajor").value = PROFILE.major || ""; $("pOnly").checked = !!PROFILE.only;
+  document.querySelectorAll("#pChecks input").forEach(c => c.checked = (PROFILE.tags || []).includes(c.value));
+  const parts = [PROFILE.gpa ? PROFILE.gpa + " GPA" : "", PROFILE.major ? $("pMajor").selectedOptions[0].text : "", (PROFILE.tags || []).length ? (PROFILE.tags.length + " background item" + (PROFILE.tags.length > 1 ? "s" : "")) : ""].filter(Boolean);
+  $("pSummary").textContent = parts.length ? "Matching on: " + parts.join(" · ") : "Add your GPA, major and background to see what fits you best.";
+};
+const readProfile = () => {
+  const g = parseFloat($("pGpa").value);
+  PROFILE = {gpa: g > 0 && g <= 5 ? String(g) : "", major: $("pMajor").value, tags: [...document.querySelectorAll("#pChecks input:checked")].map(c => c.value), only: $("pOnly").checked};
+  saveProfile(); fillProfile();
+  if (hasProfile()) $("fSort").value = "m";
+  shown = 200; renderRows();
+};
+let pTimer;
+const applyProfile = (announce) => {
+  readProfile();
+  const L = filtered(), ok = L.filter(x => matchInfo(x).ok).length;
+  const best = L.filter(x => { const m = matchInfo(x); return m.ok && m.why.some(w => !/GPA/.test(w)); }).length;
+  $("pMsg").textContent = hasProfile() && !best ? "✓ Updated. You likely qualify for " + ok + " scholarships. Add your major or background to see direct matches first." : hasProfile() ? "✓ Updated. " + best + " scholarships match your major or background and are shown at the top of each section; " + ok + " in total you likely qualify for." : "✓ Profile cleared. Showing everything by deadline.";
+  if (!hasProfile()) $("fSort").value = "d";
+  flashRows();
+  if (announce) setTimeout(() => { const t = document.querySelector("#rows tr.grp"); if (t) t.scrollIntoView({behavior: smooth(), block: "center"}); }, 60);
+};
+const flashRows = () => { const t = document.querySelector(".tableCard"); if (!t) return; t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); };
+$("pApply").addEventListener("click", () => applyProfile(true));
+$("pGpa").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); applyProfile(true); } });
+$("pGpa").addEventListener("input", () => { clearTimeout(pTimer); pTimer = setTimeout(() => applyProfile(false), 600); });
+["pMajor","pOnly"].forEach(id => $(id).addEventListener("change", () => applyProfile(false)));
+$("pChecks").addEventListener("change", () => applyProfile(false));
+$("pState2").addEventListener("change", () => { sel.value = $("pState2").value; sel.dispatchEvent(new Event("change")); });
+sel.addEventListener("change", () => { $("pState2").value = sel.value; });
+fillProfile();
+
+// tracker tools
+const parentSummary = () => {
+  const lab = Object.fromEntries(STATUS), L = ALL.filter(x => TRACK[keyOf(x)]);
+  const by = k => L.filter(x => TRACK[keyOf(x)] === k);
+  const applied = by("applied").concat(by("won"), by("no"));
+  const next = by("want").filter(x => x.d && left(x.d) >= 0).sort((a,b) => a.d.localeCompare(b.d)).slice(0,5);
+  return "Scholarship progress (" + new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}) + ")\n" +
+    "Applied: " + applied.length + " (" + money(applied.reduce((t,x) => t + x.v, 0)) + " in awards)\nWon: " + by("won").length + "\nStill to apply: " + by("want").length + "\n" +
+    (next.length ? "\nNext deadlines:\n" + next.map(x => "- " + x.n + " (" + x.a + ") due " + fmt(x.d)).join("\n") + "\n" : "") +
+    (by("won").length ? "\nWon:\n" + by("won").map(x => "- " + x.n + " (" + x.a + ")").join("\n") + "\n" : "") + "\nTracked on Scholarship Scout";
+};
+const copyText = (txt, okMsg) => (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject())
+  .then(() => { $("trackNote").textContent = okMsg; })
+  .catch(() => { $("trackNote").textContent = "Your browser blocked copying. Try again, or use the backup panel to select the text yourself."; });
+$("parentBtn").addEventListener("click", () => {
+  if (!Object.keys(TRACK).length) { $("trackNote").textContent = "Mark a few scholarships first, then copy your progress."; return; }
+  copyText(parentSummary(), "Progress summary copied. Paste it into a text or email to your parent.");
+});
+const code = () => { try { return btoa(unescape(encodeURIComponent(JSON.stringify({t:TRACK,p:PROFILE})))); } catch (e) { return ""; } };
+$("moveBtn").addEventListener("click", () => {
+  const p = $("movePanel"), open = p.hidden; p.hidden = !open; $("moveBtn").setAttribute("aria-expanded", String(open));
+  if (open) $("moveOut").value = code();
+});
+$("moveCopy").addEventListener("click", () => { $("moveOut").value = code(); $("moveOut").select(); copyText($("moveOut").value, "Backup code copied. Paste it into this box on your other device and press Restore."); });
+$("moveRestore").addEventListener("click", () => {
+  try {
+    const o = JSON.parse(decodeURIComponent(escape(atob($("moveIn").value.trim()))));
+    if (!o || typeof o.t !== "object") throw 0;
+    TRACK = Object.assign({}, TRACK, o.t); if (o.p && typeof o.p === "object") { PROFILE = o.p; saveProfile(); fillProfile(); }
+    saveTrack(); renderTrack(); renderRows(); $("moveIn").value = "";
+    $("trackNote").textContent = "Tracker restored: " + Object.keys(TRACK).length + " scholarships.";
+  } catch (e) { $("trackNote").textContent = "That code didn't work. Copy the whole code and try again."; }
+});
+
+// essay bank
+const ESSAYS = [
+ ["about","Tell us about yourself","Who you are in one story, not a list. 250–500 words."],
+ ["challenge","A challenge you overcame","The obstacle, what you did, and how it changed you. 300–500 words."],
+ ["goals","Your education and career goals","What you want to study, why, and how this money helps. 250–400 words."],
+ ["service","Leadership or community service","One project or role, the impact, what you learned leading. 250–500 words."],
+ ["need","Why you need this scholarship","Your family's situation plainly, and your plan to finish college. 200–350 words."],
+ ["inspire","Someone who inspired you","A person, a moment with them, and what you do differently because of it. 250–400 words."]
+];
+let DRAFTS = {}; try { DRAFTS = JSON.parse(store.get("scout-essays") || "{}") || {}; } catch (e) { DRAFTS = {}; }
+$("essayGrid").innerHTML = ESSAYS.map(([k,t,tip]) => "<div class='card essay'><h3>" + esc(t) + "</h3><p>" + esc(tip) + "</p><label for='es-" + k + "' class='sr' style='position:absolute;left:-9999px'>" + esc(t) + "</label><textarea id='es-" + k + "' data-k='" + k + "' placeholder='Start your draft here…'></textarea><div class='meta'><span id='wc-" + k + "'>0 words</span><button class='btn line sm' type='button' data-copy='" + k + "'>Copy</button></div></div>").join("");
+const wc = k => { const v = $("es-" + k).value.trim(); $("wc-" + k).textContent = (v ? v.split(/\s+/).length : 0) + " words"; };
+ESSAYS.forEach(([k]) => { $("es-" + k).value = DRAFTS[k] || ""; wc(k); });
+let essayTimer;
+$("essayGrid").addEventListener("input", e => {
+  const t = e.target.closest("textarea"); if (!t) return;
+  DRAFTS[t.dataset.k] = t.value; wc(t.dataset.k);
+  clearTimeout(essayTimer); essayTimer = setTimeout(() => store.set("scout-essays", JSON.stringify(DRAFTS)), 400);
+});
+$("essayGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  const v = $("es-" + b.dataset.copy).value;
+  (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); }).catch(() => { $("es-" + b.dataset.copy).select(); });
+});
+$("counselBtn").addEventListener("click", e => { e.preventDefault(); location.href = mailto("Scholarship Scout for our school", "School name:\nCity/state:\nNumber of seniors:\nWhat you're looking for:"); });
+
+$("cats").addEventListener("click", e => {
+  const b = e.target.closest(".cat"); if (!b) return;
+  const c = b.dataset.cat;
+  $("q").value = ""; $("fEssay").value = "all"; $("fMin").value = "0"; month = ""; chip = "";
+  if (c === "noessay") $("fEssay").value = "n";
+  else if (c === "big") { $("fMin").value = "10000"; $("fSort").value = "v"; }
+  else if (c === "soon") chip = "soon";
+  CAT = null;
+  if (c.startsWith("q:")) {
+    const k = c.slice(2), A = Object.fromEntries(ATTR.map(a => [a[0], a[2]]));
+    const map = {"first-gen":A.firstgen, women:A.female, business:MAJOR.business, stem:MAJOR.stem, nursing:MAJOR.health, art:A.artist, ffa:/\b(ffa|4-h|agricultur\w*|farm\w*|livestock|dairy)/i, christian:A.faith, need:A.need};
+    CAT = {re: map[k], label: b.querySelector("b").textContent};
+  }
+  document.querySelectorAll(".chip[data-c]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.c === chip)));
+  COLLAPSE = {US:false, ST:false}; shown = 200; renderMonths(); renderRows(); goList();
+});
+
+renderStats();
+fetch("scholarships.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { ALL = Array.isArray(d) ? d : []; renderAll(); renderTrack(); })
+  .catch(() => { $("count").textContent = "The scholarship list didn't load. Refresh the page to try again."; });
+}
+</script>
+</body>
+</html>
