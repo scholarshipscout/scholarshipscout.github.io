@@ -121,6 +121,8 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .track p{flex-basis:100%;margin:0;font-size:13px;color:var(--mute)}
 .count{color:var(--mute);margin:0 0 10px;font-size:14px}
 #count{white-space:nowrap}
+.majorNote{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--okBg);color:var(--ok);font-size:14px;line-height:1.45}
+.majorNote b{font-weight:650}
 #jump{font-weight:600;color:var(--accent);margin-left:10px;white-space:nowrap;text-decoration:none}
 #jump:hover{text-decoration:underline}
 @keyframes flash{0%{box-shadow:0 0 0 3px var(--sun)}100%{box-shadow:0 0 0 0 transparent}}
@@ -275,7 +277,7 @@ footer b{color:var(--ink)}
     <p class="sub">500+ national and state scholarships for high school seniors, sorted by deadline, with direct links and a free tracker for everything you apply to.</p>
     <form class="finder" id="finder">
       <div><label for="state">Your state</label><select id="state"></select></div>
-      <div><label for="q0">Interest (optional)</label><input id="q0" type="search" placeholder="e.g. nursing" autocomplete="off"></div>
+      <div><label for="q0">Interest (optional)</label><input id="q0" type="search" placeholder="e.g. your major" autocomplete="off"></div>
       <button class="btn blue" type="submit">Show scholarships</button>
     </form>
     <div class="trust"><span>100% free</span><span>No account needed</span><span>No spam, we never sell your info</span><span>All 50 states + DC, updated weekly</span></div>
@@ -331,7 +333,7 @@ footer b{color:var(--ink)}
     </div>
   </details>
   <div class="tools">
-    <div class="q"><label for="q">Search</label><input id="q" type="search" placeholder="Try nursing, first-generation, business" autocomplete="off"></div>
+    <div class="q"><label for="q">Search</label><input id="q" type="search" placeholder="Try your major (finance, biology) or first-generation" autocomplete="off"></div>
     <div><label for="fEssay">Essay</label><select id="fEssay"><option value="all">Any</option><option value="n">No essay</option><option value="y">Essay required</option><option value="?">Not listed</option></select></div>
     <div><label for="fMin">Award</label><select id="fMin"><option value="0">Any amount</option><option value="1000">$1,000+</option><option value="5000">$5,000+</option><option value="10000">$10,000+</option><option value="25000">$25,000+</option></select></div>
     <div><label for="fScope">Show</label><select id="fScope"><option value="both">National + state</option><option value="state">State only</option><option value="us">National only</option></select></div>
@@ -368,6 +370,7 @@ footer b{color:var(--ink)}
     </div>
   </div>
   <p class="count"><span id="count" aria-live="polite">Loading scholarships…</span><a href="#" id="jump" hidden></a></p>
+  <p class="majorNote" id="majorNote" aria-live="polite" hidden></p>
   <div class="tableCard"><div class="scroll"><table class="stack">
     <thead><tr><th>Scholarship</th><th class="amt">Amount</th><th>Deadline</th><th>Essay</th><th>My status</th></tr></thead>
     <tbody id="rows"></tbody>
@@ -524,6 +527,36 @@ const ATTR = [
  ["artist","Arts / creative",/\b(art|artists?|artwork|music|creative|design|film|screenplay|writing)\b/i,0]
 ];
 const MAJOR = {business:/\b(business|finance|financial|economics|accounting|entrepreneur)/i,stem:/\b(stem|engineering|math|science|chemistry|physics|biology)/i,cs:/\b(computer|technology|it degree|cyber|stem)/i,health:/\b(nursing|nurse|health|medical|medicine|pre-med|healthcare|dental|hygiene|pharmacy|caregiver|cna|biomedical)/i,edu:/\b(education|teach\w*)/i,arts:/\b(art|music|film|design|creative|performing)/i,writing:/\b(english|journalism|writing|communications|history)/i,ag:/\b(agricultur\w*|environment\w*|natural resources|wildlife|farm\w*|dairy|livestock)/i,law:/\b(law|government|politic\w*|public service)/i,trade:/\b(trade|technical|vocational|apprentice\w*|cna|construction)/i};
+const MAJORS = [
+  {label:"business, finance & accounting", keys:["business","finance","financial","accounting","accountant","cpa","economics","econ","marketing","management","entrepreneurship","entrepreneur","banking","actuarial","actuary","real estate","supply chain","hospitality","business administration","international business"], re:/\b(business|finance|financial (careers?|management|services|planning|analysts?|literacy)|accounting|accountan\w*|cpa|economics|marketing|entrepreneur\w*|banking|actuar\w*|comptroller\w*|hospitality)\b/i},
+  {label:"biology & life sciences", keys:["biology","bio","biological sciences","biochemistry","biochem","marine biology","marine science","zoology","ecology","life science","life sciences","microbiology","genetics","neuroscience","biotechnology","biotech"], re:/\b(biolog\w*|biochem\w*|life sciences?|marine (biology|science)|zoolog\w*|ecolog\w*|genetic\w*|neuroscien\w*|microbio\w*|biomedical|biotech\w*)\b/i},
+  {label:"medicine & health", keys:["pre-med","premed","pre med","medicine","medical","doctor","physician","pharmacy","pharmacist","pre-pharmacy","dental","dentist","pre-dental","dentistry","physical therapy","pt","occupational therapy","public health","health science","health sciences","kinesiology","sports medicine","physician assistant","pa","veterinary","vet","pre-vet","radiology","healthcare","health"], re:/\b(medic\w*|pre-?med|physicians?|doctors?|health\s?care|health professions?|public health|pharma\w*|dental|dentist\w*|physical therap\w*|kinesiolog\w*|veterinar\w*|biomedical)\b/i},
+  {label:"nursing", keys:["nursing","nurse","rn","bsn","lpn","cna","nurse practitioner"], re:/\b(nurs\w*|cna|lpn)\b/i},
+  {label:"criminal justice", keys:["criminal justice","cj","criminology","crim","forensic","forensics","forensic science","law enforcement","police","policing","corrections","public safety","homeland security"], re:/\b(criminal justice|criminolog\w*|forensic\w*|law enforcement|police|policing|sheriffs?|public safety|corrections)\b/i},
+  {label:"law & political science", keys:["law","pre-law","prelaw","pre law","legal studies","paralegal","political science","poli sci","polisci","politics","government","public policy","international relations","public administration","public service"], re:/\b(law(?! enforcement)|pre-?law|legal studies|paralegal|politic\w*|government (service|careers?)|careers? in government|public service|public policy|public administration)\b/i},
+  {label:"psychology & social work", keys:["psychology","psych","counseling","social work","sociology","mental health","therapy","behavioral science","human services"], re:/\b(psycholog\w*|counseling|social work\w*|mental health|therap(y|ist)|sociolog\w*|social sciences?)\b/i},
+  {label:"computer science & IT", keys:["computer science","cs","comp sci","compsci","software","software engineering","coding","programming","it","information technology","information systems","cybersecurity","cyber security","cyber","data science","computer engineering","computers","game design","ai","artificial intelligence"], re:/\b(computer\w*|computing|software|coding|programming|cyber\w*|data science|information (technology|systems)|it degree)\b/i},
+  {label:"engineering", keys:["engineering","engineer","mechanical engineering","electrical engineering","civil engineering","chemical engineering","aerospace","aerospace engineering","biomedical engineering","industrial engineering","architecture","architectural"], re:/\b(engineer\w*|aerospace|architect\w*)\b/i},
+  {label:"math & physical sciences", keys:["math","mathematics","statistics","stats","physics","chemistry","chem","science","astronomy","geology","earth science","data analytics"], re:/\b(math\w*|statistic\w*|physics|chemi\w*|astronom\w*|geolog\w*)\b/i},
+  {label:"education & teaching", keys:["education","teaching","teacher","elementary education","secondary education","special education","early childhood","early childhood education"], re:/\b(education (degrees?|majors?)|(pursuing|studying|career in|majoring in|in|or) (an )?education\b|becom\w* (a )?teachers?|future teachers?|teaching|prospective educators?|special education|early childhood)/i},
+  {label:"communications, journalism & English", keys:["communications","communication","comm","comms","journalism","english","writing","creative writing","media","public relations","pr","broadcasting","history","humanities","literature"], re:/\b(journalis\w*|communications|english|broadcast\w*|public relations|creative writing|humanities|literature)\b/i},
+  {label:"art, music & design", keys:["art","arts","fine arts","music","film","theater","theatre","dance","design","graphic design","photography","fashion","fashion design","animation","performing arts","interior design","culinary"], re:/\b(art|arts|artists?|music\w*|film\w*|theat\w*|dance|graphic design|photograph\w*|fashion|animation|performing|culinary)\b/i},
+  {label:"agriculture & environment", keys:["agriculture","ag","agribusiness","environmental science","environmental studies","environment","forestry","wildlife","animal science","sustainability","natural resources","conservation","horticulture"], re:/\b(agricultur\w*|agri\w*|environment\w*|forestry|wildlife|farm\w*|natural resources|conservation|sustainab\w*|animal science|horticultur\w*)\b/i},
+  {label:"trades & technical", keys:["trade","trades","trade school","welding","welder","electrician","hvac","plumbing","automotive","mechanic","construction","vocational","technical","apprenticeship","cosmetology","aviation","pilot"], re:/\b(trades?|vocational|technical school|welding|welders?|electrician|hvac|plumb\w*|automotive|construction|apprentice\w*|cosmetolog\w*|aviation)\b/i},
+];
+const ANYMAJOR = ["undecided","any","any major","all","undeclared","not sure","idk"];
+const ANYRE = new RegExp(MAJORS.map(m => m.re.source).join("|"), "i");
+const CONTEST = /\b(contest|competition|challenge)\b/i;
+const forAnyMajor = x => CONTEST.test(x.n) || !ANYRE.test(x.n + " " + x.w);
+const normQ = q => q.toLowerCase().replace(/\b(major|majors|majoring|degree|in|studying|study|scholarships?)\b/g, " ").replace(/\s+/g, " ").trim();
+const findMajor = raw => {
+  const q = normQ(raw);
+  if (!q) return null;
+  if (ANYMAJOR.includes(q)) return {label:"any major", re:null};
+  for (const m of MAJORS) if (m.keys.includes(q)) return m;
+  if (q.length >= 3) for (const m of MAJORS) if (m.keys.some(k => k.length >= 4 && (k.startsWith(q) || q.startsWith(k)))) return m;
+  return null;
+};
 let PROFILE = {}; try { PROFILE = JSON.parse(store.get("scout-profile") || "{}") || {}; } catch (e) { PROFILE = {}; }
 const saveProfile = () => store.set("scout-profile", JSON.stringify(PROFILE));
 const hasProfile = () => !!(PROFILE.gpa || PROFILE.major || (PROFILE.tags || []).length);
@@ -558,12 +591,17 @@ const base = () => ALL.filter(x => !x.d || left(x.d) >= 0).filter(x => {
   return x.s === "US" || (st ? x.s === st : false);
 });
 
+let MJ = null;
+const fitsMajor = x => !!(MJ && MJ.re && MJ.re.test(x.n + " " + x.w));
 const filtered = () => {
   const q = $("q").value.trim().toLowerCase(), e = $("fEssay").value, min = +$("fMin").value;
+  MJ = findMajor(q);
+  const words = q.split(/\s+/).filter(Boolean);
   const L = base().filter(x => {
     if (e !== "all" && x.e !== e) return false;
     if (min && x.v < min) return false;
-    if (q && !(x.n + " " + x.w + " " + (STATES[x.s] || "national")).toLowerCase().includes(q)) return false;
+    if (MJ) { if (MJ.re && !fitsMajor(x) && !forAnyMajor(x)) return false; }
+    else if (words.length) { const t = (x.n + " " + x.w + " " + (STATES[x.s] || "national")).toLowerCase(); if (!words.every(w => t.includes(w))) return false; }
     if (chip === "soon" && !(x.d && left(x.d) <= 30)) return false;
     if (chip === "open" && !x.d) return false;
     if (chip === "later" && x.d) return false;
@@ -575,7 +613,8 @@ const filtered = () => {
     return true;
   });
   const s = $("fSort").value;
-  const cmp = (a,b) => s === "m" ? (matchInfo(b).score - matchInfo(a).score) || ((a.d||"9999").localeCompare(b.d||"9999")) : s === "v" ? b.v - a.v : s === "n" ? a.n.localeCompare(b.n) : ((a.d||"9999") + a.n).localeCompare((b.d||"9999") + b.n);
+  const cmp0 = (a,b) => s === "m" ? (matchInfo(b).score - matchInfo(a).score) || ((a.d||"9999").localeCompare(b.d||"9999")) : s === "v" ? b.v - a.v : s === "n" ? a.n.localeCompare(b.n) : ((a.d||"9999") + a.n).localeCompare((b.d||"9999") + b.n);
+  const cmp = (a,b) => (fitsMajor(b) - fitsMajor(a)) || cmp0(a,b);
   return L.filter(x => x.s === "US").sort(cmp).concat(L.filter(x => x.s !== "US").sort(cmp));
 };
 
@@ -639,8 +678,31 @@ const calUrl = x => {
   const d = day(x.d), n = new Date(d); n.setDate(n.getDate() + 1);
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Scholarship deadline: " + x.n) + "&dates=" + ymd(d) + "/" + ymd(n) + "&details=" + encodeURIComponent(x.a + " · " + x.w + "\nApply: " + x.u + "\n\nFrom Scholarship Scout");
 };
+const renderMajorNote = L => {
+  const n = $("majorNote");
+  if (!MJ) { n.hidden = true; return; }
+  const fit = L.filter(fitsMajor).length, open = L.length - fit;
+  const any = open + " open to any major";
+  n.innerHTML = !MJ.re ? "Showing all <b>" + L.length + "</b> scholarships. Most are open to any major, so undecided is fine."
+    : fit ? "<b>" + fit + " scholarship" + (fit === 1 ? "" : "s") + "</b> for " + esc(MJ.label) + (fit === 1 ? " is" : " are") + " shown first, followed by <b>" + any + "</b>."
+    : "We don't have " + esc(MJ.label) + "-only scholarships here yet, but you can apply to all <b>" + any + "</b> below." + (state() ? "" : " Pick your state above to see local awards too.");
+  n.hidden = false;
+};
+let searchT = 0;
+const trackSearch = (q, total, fit) => {
+  clearTimeout(searchT);
+  if (!q) return;
+  searchT = setTimeout(() => {
+    const key = q.toLowerCase().replace(/[^a-z0-9 &-]/g, "").trim().slice(0, 40).replace(/\s+/g, "-");
+    if (!key) return;
+    once("search/" + (MJ ? "major/" + (MJ.re ? MJ.label.split(/[ ,&]/)[0] : "any") + "/" : "text/") + key);
+    if (!total || (MJ && MJ.re && !fit)) once("search-none/" + key);
+  }, 1500);
+};
 const renderRows = () => {
   const L = filtered();
+  renderMajorNote(L);
+  trackSearch($("q").value.trim(), L.length, L.filter(fitsMajor).length);
   const nNat = L.filter(x => x.s === "US").length, nSt = L.length - nNat;
   $("count").textContent = L.length ? L.length + " scholarship" + (L.length === 1 ? "" : "s") : "";
   const jb = $("jump"); jb.hidden = !(nNat && nSt); if (nSt) jb.textContent = "Jump to " + (STATES[state()] || "state") + " scholarships ↓";
@@ -656,7 +718,7 @@ const renderRows = () => {
     else due = x.o || "Check site";
     const E = ESSAY[x.e] || ESSAY["?"];
     return head + "<tr" + (cur === "applied" || cur === "won" ? " class='done'" : "") + "><td class='name'><a href='" + esc(safeUrl(x.u)) + "' target='_blank' rel='noopener'>" + esc(x.n) + "</a>" +
-      (x.s !== "US" ? "<span class='pill where'>" + esc(x.s) + "</span>" : "") + (OFFERS.test(x.n) ? "<span class='pill p-o' title='Run by a company that may email you offers'>May send offers</span>" : "") + "<span class='note'>" + esc(x.w) + "</span>" + whyHtml(x) + "</td>" +
+      (x.s !== "US" ? "<span class='pill where'>" + esc(x.s) + "</span>" : "") + (fitsMajor(x) ? "<span class='pill p-n'>Fits your major</span>" : "") + (OFFERS.test(x.n) ? "<span class='pill p-o' title='Run by a company that may email you offers'>May send offers</span>" : "") + "<span class='note'>" + esc(x.w) + "</span>" + whyHtml(x) + "</td>" +
       "<td class='amt' data-l='Amount'>" + esc(x.a) + "</td>" +
       "<td class='due' data-l='Deadline'><span>" + esc(due) + (lt ? "<span class='left" + (urgent ? " urgent" : "") + "'>" + esc(lt) + "</span>" : "") + (x.d ? "<a class='cal' href='" + esc(calUrl(x)) + "' target='_blank' rel='noopener'>+ Add to calendar</a>" : "") + "</span></td>" +
       "<td data-l='Essay'><span class='pill " + E[1] + "'>" + E[0] + "</span></td>" +
