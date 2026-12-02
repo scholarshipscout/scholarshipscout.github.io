@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scholarship Scout</title>
-<meta name="description" content="500+ free scholarships for U.S. high school seniors, national and for every state, sorted by deadline. No account, no spam. Filter by essay, amount and major, and track what you apply to.">
+<title>Free Scholarships for High School Seniors by State | Scholarship Scout</title>
+<meta name="description" content="750+ free scholarships for U.S. high school seniors, national and for every state, sorted by deadline. No account, no spam. Filter by essay, amount and major, and track what you apply to.">
 <link rel="canonical" href="https://scholarshipscout.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://scholarshipscout.github.io/#site","name":"Scholarship Scout","url":"https://scholarshipscout.github.io/","description":"Free list of national and state scholarships for U.S. high school seniors, sorted by deadline.","inLanguage":"en-US","publisher":{"@id":"https://scholarshipscout.github.io/#org"}},{"@type":"Organization","@id":"https://scholarshipscout.github.io/#org","name":"Scholarship Scout","url":"https://scholarshipscout.github.io/","logo":"https://scholarshipscout.github.io/favicon.svg","email":"scholarshipscoutus@gmail.com"}]}</script>
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scholarship Scout">
-<meta property="og:title" content="Scholarship Scout: 500+ free scholarships for high school seniors">
+<meta property="og:title" content="Scholarship Scout: 750+ free scholarships for high school seniors">
 <meta property="og:description" content="National and state scholarships sorted by deadline. No account, no spam. Free tracker for everything you apply to.">
 <meta property="og:url" content="https://scholarshipscout.github.io/">
 <meta property="og:image" content="https://scholarshipscout.github.io/og.png">
@@ -259,6 +260,12 @@ footer b{color:var(--ink)}
 @media(max-width:640px){.finder{grid-template-columns:minmax(0,1fr)}.plans,.form{grid-template-columns:minmax(0,1fr)}.months{grid-template-columns:repeat(4,minmax(0,1fr));height:auto;row-gap:20px}.mo{height:140px}.nav{display:none}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line)}.stack tr.grp{display:block;padding:0}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:4px 0;text-align:right}.stack tr.grp td{display:block;text-align:left}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left;flex:none}.stack td.name{display:block;text-align:left;padding-bottom:6px}.stack td.name::before,.stack tr.grp td::before{display:none}.stack td.due{display:flex}.stack .left{display:inline;margin-left:6px}tbody tr:last-child{border-bottom:0}}
 @media(prefers-reduced-motion:reduce){.bar,.btn{transition:none}}
+.stateLinks{columns:5 150px;padding:0;margin:0;list-style:none;font-size:15px}.stateLinks li{margin:0 0 6px}.stateLinks a{color:var(--mute)}.stateLinks a:hover{color:var(--ink)}
+.shareRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}.shareRow .small{margin:0}.printHead{display:none}
+@media print{header.top,.hero,.stats,#cats,section[aria-labelledby="catT"],section[aria-labelledby="calT"],.profile,.tools,.chips,.track,.shareRow,#moreBtn,#jump,.majorNote,select.stsel,a.cal,section:not(#list),footer,.why{display:none!important}
+#list{padding:0!important}.listHead p{display:none}.printHead{display:block;font-size:12px;margin:0 0 10px}body{background:#fff;color:#000}
+.tableCard{box-shadow:none;border:0}.scroll{overflow:visible}table{font-size:11px}th:last-child,td[data-l="My status"]{display:none}tr{break-inside:avoid}a{color:#000;text-decoration:none}tr.grp button .hint{display:none}td.name a{font-size:12px;font-weight:600}td.name .note{font-size:10.5px;line-height:1.35}td{padding:6px 8px!important}
+.stack thead{display:table-header-group!important}.stack tr{display:table-row!important}.stack td{display:table-cell!important}}
 </style>
 <script data-goatcounter="https://scholarshipscout.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <meta name="google-site-verification" content="PPC6KPmbjcW_smG3HyC9dg4MHgA7mhn0CH-jl_BeWSg" />
@@ -274,13 +281,13 @@ footer b{color:var(--ink)}
 <section class="hero"><div class="wrap heroGrid">
   <div>
     <h1>Find scholarships you can <em>actually win</em>, before the deadline passes.</h1>
-    <p class="sub">500+ national and state scholarships for high school seniors, sorted by deadline, with direct links and a free tracker for everything you apply to.</p>
+    <p class="sub"><span id="nAll">750+</span> national and state scholarships for high school seniors, sorted by deadline, with direct links and a free tracker for everything you apply to.</p>
     <form class="finder" id="finder">
       <div><label for="state">Your state</label><select id="state"></select></div>
       <div><label for="q0">Interest (optional)</label><input id="q0" type="search" placeholder="e.g. your major" autocomplete="off"></div>
       <button class="btn blue" type="submit">Show scholarships</button>
     </form>
-    <div class="trust"><span>100% free</span><span>No account needed</span><span>No spam, we never sell your info</span><span>All 50 states + DC, updated weekly</span></div>
+    <div class="trust"><span>100% free</span><span>No sign-up: nothing you enter leaves your device</span><span>We never collect or sell your info</span><span>All 50 states + DC, links checked daily</span></div>
   </div>
   <aside class="card soon" aria-labelledby="soonT">
     <div class="soonHead"><h3 id="soonT">Due soon</h3><span id="soonScope">National</span></div>
@@ -370,6 +377,8 @@ footer b{color:var(--ink)}
     </div>
   </div>
   <p class="count"><span id="count" aria-live="polite">Loading scholarships…</span><a href="#" id="jump" hidden></a></p>
+  <div class="shareRow"><button class="btn line sm" type="button" id="shareBtn">Share this list</button><button class="btn line sm" type="button" id="printBtn">Print or save as PDF</button><span class="small" id="shareMsg" role="status" aria-live="polite">The link keeps your state and filters, so counselors can send one list to a whole class.</span></div>
+  <div class="printHead" aria-hidden="true"></div>
   <p class="majorNote" id="majorNote" aria-live="polite" hidden></p>
   <div class="tableCard"><div class="scroll"><table class="stack">
     <thead><tr><th>Scholarship</th><th class="amt">Amount</th><th>Deadline</th><th>Essay</th><th>My status</th></tr></thead>
@@ -480,6 +489,10 @@ footer b{color:var(--ink)}
   <details><summary>Do you apply for me?</summary><p>No. You apply on the provider's own site. We find, check and organize.</p></details>
   <details><summary>Are you connected to these scholarships?</summary><p>No. We're independent and not paid by any provider. Some no-essay scholarships are run by companies that may email you offers.</p></details>
 </div></section>
+<section id="states" style="padding-top:0"><div class="wrap">
+  <h2 style="margin-bottom:12px">Scholarships by state</h2>
+  <ul class="stateLinks"><li><a href='alabama/'>Alabama</a></li><li><a href='alaska/'>Alaska</a></li><li><a href='arizona/'>Arizona</a></li><li><a href='arkansas/'>Arkansas</a></li><li><a href='california/'>California</a></li><li><a href='colorado/'>Colorado</a></li><li><a href='connecticut/'>Connecticut</a></li><li><a href='delaware/'>Delaware</a></li><li><a href='florida/'>Florida</a></li><li><a href='georgia/'>Georgia</a></li><li><a href='hawaii/'>Hawaii</a></li><li><a href='idaho/'>Idaho</a></li><li><a href='illinois/'>Illinois</a></li><li><a href='indiana/'>Indiana</a></li><li><a href='iowa/'>Iowa</a></li><li><a href='kansas/'>Kansas</a></li><li><a href='kentucky/'>Kentucky</a></li><li><a href='louisiana/'>Louisiana</a></li><li><a href='maine/'>Maine</a></li><li><a href='maryland/'>Maryland</a></li><li><a href='massachusetts/'>Massachusetts</a></li><li><a href='michigan/'>Michigan</a></li><li><a href='minnesota/'>Minnesota</a></li><li><a href='mississippi/'>Mississippi</a></li><li><a href='missouri/'>Missouri</a></li><li><a href='montana/'>Montana</a></li><li><a href='nebraska/'>Nebraska</a></li><li><a href='nevada/'>Nevada</a></li><li><a href='new-hampshire/'>New Hampshire</a></li><li><a href='new-jersey/'>New Jersey</a></li><li><a href='new-mexico/'>New Mexico</a></li><li><a href='new-york/'>New York</a></li><li><a href='north-carolina/'>North Carolina</a></li><li><a href='north-dakota/'>North Dakota</a></li><li><a href='ohio/'>Ohio</a></li><li><a href='oklahoma/'>Oklahoma</a></li><li><a href='oregon/'>Oregon</a></li><li><a href='pennsylvania/'>Pennsylvania</a></li><li><a href='rhode-island/'>Rhode Island</a></li><li><a href='south-carolina/'>South Carolina</a></li><li><a href='south-dakota/'>South Dakota</a></li><li><a href='tennessee/'>Tennessee</a></li><li><a href='texas/'>Texas</a></li><li><a href='utah/'>Utah</a></li><li><a href='vermont/'>Vermont</a></li><li><a href='virginia/'>Virginia</a></li><li><a href='washington/'>Washington</a></li><li><a href='washington-dc/'>Washington, DC</a></li><li><a href='west-virginia/'>West Virginia</a></li><li><a href='wisconsin/'>Wisconsin</a></li><li><a href='wyoming/'>Wyoming</a></li></ul>
+</div></section>
 </main>
 
 <footer><div class="wrap">
@@ -490,7 +503,7 @@ footer b{color:var(--ink)}
 <script>
 {
 const CONTACT = "scholarshipscoutus@gmail.com";
-const ISSUE = {num:1, date:"2026-11-30"};
+const ISSUE = {num:1, date:"2026-12-02"};
 const STATES = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington, DC",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -584,12 +597,12 @@ const matchInfo = x => {
 };
 
 $("contact").textContent = CONTACT;
-$("issueLine").textContent = "Updated " + fmt(ISSUE.date);
+$("issueLine").textContent = "Updated " + fmt(ISSUE.date) + " · links checked daily";
 const sel = $("state");
 sel.innerHTML = "<option value=''>Select your state</option>" + Object.keys(STATES).sort((a,b)=>STATES[a].localeCompare(STATES[b])).map(k => "<option value='" + k + "'>" + esc(STATES[k]) + "</option>").join("");
 sel.value = "";
 
-let CAT = null, ALL = [], shown = 200, chip = "", month = "", COLLAPSE = {US:false, ST:false};
+let CAT = null, CATKEY = "", ALL = [], shown = 200, chip = "", month = "", COLLAPSE = {US:false, ST:false};
 let TRACK = {}; try { TRACK = JSON.parse(store.get("scout-track") || "{}") || {}; } catch (e) { TRACK = {}; }
 const saveTrack = () => store.set("scout-track", JSON.stringify(TRACK));
 const state = () => sel.value;
@@ -741,19 +754,71 @@ const renderRows = () => {
   $("clearMonth").hidden = !month;
   $("clearCat").hidden = !CAT; if (CAT) $("clearCat").textContent = CAT.label + " ×";
   if (month) $("clearMonth").textContent = new Date(month + "-15T12:00:00").toLocaleDateString("en-US",{month:"long"}) + " only ×";
+  syncUrl();
 };
 
 const renderAll = () => { shown = 200; renderStats(); renderSoon(); renderMonths(); renderRows(); };
+
+// ----- shareable links: filters live in the web address -----
+let URL_READY = false;
+const listUrl = () => {
+  const p = new URLSearchParams(), q = $("q").value.trim();
+  if (state()) p.set("state", state());
+  if (CATKEY && CAT) p.set("cat", CATKEY);
+  else if (q) p.set("q", q);
+  if ($("fEssay").value !== "all") p.set("essay", $("fEssay").value);
+  if ($("fMin").value !== "0") p.set("min", $("fMin").value);
+  if ($("fScope").value !== "both") p.set("show", $("fScope").value);
+  if ($("fSort").value !== "d") p.set("sort", $("fSort").value);
+  if (chip && chip !== "mine") p.set("only", chip);
+  if (month) p.set("month", month);
+  const qs = p.toString();
+  return location.origin + location.pathname + (qs ? "?" + qs : "") + (qs ? "#list" : "");
+};
+function syncUrl() {
+  if (!URL_READY || !history.replaceState) return;
+  try { const u = listUrl(), cur = location.origin + location.pathname + location.search + (location.search ? location.hash : ""); if (u !== cur) history.replaceState(null, "", u.indexOf("?") < 0 ? location.pathname + (location.hash && location.hash !== "#list" ? location.hash : "") : u); } catch (e) {}
+}
+const setIf = (el, v) => { if (v != null && [...el.options].some(o => o.value === v)) { el.value = v; return true; } return false; };
+const applyUrl = () => {
+  let p; try { p = new URLSearchParams(location.search); } catch (e) { return false; }
+  if (![...p.keys()].length) return false;
+  const st = (p.get("state") || "").toUpperCase();
+  if (STATES[st]) { sel.value = st; $("pState2").value = st; }
+  const cat = p.get("cat"), cb = cat && document.querySelector('.cat[data-cat="' + cat.replace(/[^a-z:-]/g, "") + '"]');
+  if (cb) cb.click();
+  else if (p.get("q")) { $("q").value = $("q0").value = p.get("q").slice(0, 80); }
+  setIf($("fEssay"), p.get("essay")); setIf($("fMin"), p.get("min")); setIf($("fScope"), p.get("show")); setIf($("fSort"), p.get("sort"));
+  const o = p.get("only"); if (["soon","open","later","easy"].includes(o)) { chip = o; document.querySelectorAll(".chip[data-c]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.c === chip))); }
+  const m = p.get("month"); if (/^\d{4}-\d{2}$/.test(m || "")) month = m;
+  return true;
+};
+$("shareBtn").addEventListener("click", () => {
+  const u = listUrl(), msg = $("shareMsg");
+  const done = () => { msg.textContent = "Link copied. Anyone who opens it sees this same list."; };
+  if (navigator.share && matchMedia("(pointer:coarse)").matches) { navigator.share({title: document.title, url: u}).catch(() => {}); return; }
+  (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(done).catch(() => { window.prompt("Copy this link:", u); });
+});
+let preShown = 0;
+window.addEventListener("beforeprint", () => {
+  preShown = shown; shown = 100000; COLLAPSE = {US:false, ST:false}; renderRows();
+  const ph = document.querySelector(".printHead");
+  ph.textContent = "Scholarship Scout: " + $("listT").textContent + " · " + $("count").textContent + " · printed " + fmt(ymdStr(today)) + " · " + listUrl() + " · Confirm details on each provider's page. Never pay to apply.";
+});
+window.addEventListener("afterprint", () => { shown = preShown || 200; renderRows(); });
+const ymdStr = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+$("printBtn").addEventListener("click", () => window.print());
+
 const goList = () => setTimeout(() => $("list").scrollIntoView({behavior: smooth(), block: "start"}), 120);
 
 sel.addEventListener("change", () => { month = ""; COLLAPSE = {US:false, ST:false}; renderAll(); });
 $("finder").addEventListener("submit", e => { e.preventDefault(); $("q").value = $("q0").value; shown = 200; renderRows(); goList(); });
-$("q").addEventListener("input", () => { if (CAT) { CAT = null; } });
+$("q").addEventListener("input", () => { CATKEY = ""; if (CAT) { CAT = null; } });
 ["q","fEssay","fMin","fScope","fSort"].forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", () => { shown = 200; if (id === "fScope") { renderStats(); renderMonths(); } renderRows(); }));
 $("chips").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
   if (b.id === "clearMonth") { month = ""; renderMonths(); renderRows(); return; }
-  if (b.id === "clearCat") { CAT = null; renderRows(); return; }
+  if (b.id === "clearCat") { CAT = null; CATKEY = ""; renderRows(); return; }
   chip = chip === b.dataset.c ? "" : b.dataset.c;
   document.querySelectorAll(".chip[data-c]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.c === chip)));
   shown = 200; renderRows();
@@ -940,11 +1005,11 @@ $("cats").addEventListener("click", e => {
   if (c === "noessay") $("fEssay").value = "n";
   else if (c === "big") { $("fMin").value = "10000"; $("fSort").value = "v"; }
   else if (c === "soon") chip = "soon";
-  CAT = null;
+  CAT = null; CATKEY = c;
   if (c.startsWith("q:")) {
     const k = c.slice(2), A = Object.fromEntries(ATTR.map(a => [a[0], a[2]]));
     const map = {"first-gen":A.firstgen, women:A.female, business:MAJOR.business, stem:MAJOR.stem, nursing:MAJOR.health, art:A.artist, ffa:/\b(ffa|4-h|agricultur\w*|farm\w*|livestock|dairy)/i, christian:A.faith, need:A.need};
-    CAT = {re: map[k], label: b.querySelector("b").textContent};
+    CAT = {re: map[k], label: b.querySelector("b").textContent, key: c};
   }
   document.querySelectorAll(".chip[data-c]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.c === chip)));
   COLLAPSE = {US:false, ST:false}; shown = 200; renderMonths(); renderRows(); goList();
@@ -952,7 +1017,16 @@ $("cats").addEventListener("click", e => {
 
 renderStats();
 fetch("scholarships.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { ALL = Array.isArray(d) ? d : []; renderAll(); renderTrack(); })
+  .then(d => {
+    ALL = Array.isArray(d) ? d : [];
+    const live = ALL.filter(x => !x.d || left(x.d) >= 0).length;
+    if (live) $("nAll").textContent = (Math.floor(live / 50) * 50) + "+";
+    const fromLink = applyUrl();
+    const keepMonth = month;
+    renderAll(); if (keepMonth && !month) { month = keepMonth; renderMonths(); renderRows(); }
+    renderTrack(); URL_READY = true; syncUrl();
+    if (fromLink) { track("open-shared-link"); goList(); }
+  })
   .catch(() => { $("count").textContent = "The scholarship list didn't load. Refresh the page to try again."; });
 }
 </script>
