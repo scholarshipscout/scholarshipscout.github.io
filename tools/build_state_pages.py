@@ -76,6 +76,8 @@ td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}tr:l
 td.name a{font-weight:600;text-decoration:none}td.name a:hover{text-decoration:underline}.note{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .amt{white-space:nowrap;font-weight:600}.due{white-space:nowrap;font-size:14px}
 .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}.p-n{background:var(--okBg);color:var(--ok)}.p-y{background:var(--esBg);color:var(--es)}.p-q{background:var(--qBg);color:var(--q)}
+.btn.line{background:transparent;color:var(--accent);border:1px solid var(--line);cursor:pointer;margin-left:6px}
+.soon{margin-top:28px;border-color:var(--accent)}.soon h2{font-size:19px;margin:16px 14px 4px}
 .small{color:var(--mute);font-size:14px}.states{columns:4 150px;font-size:14px;padding:0;list-style:none}.states li{margin:0 0 6px}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0;font-size:14px;color:var(--mute)}
 @media(max-width:640px){thead{display:none}tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}td{padding:0;border:0}td.name{grid-column:1/-1}}"""
@@ -97,6 +99,9 @@ PAGE = """<!DOCTYPE html>
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{site}/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{site}/og.png">
 <script type="application/ld+json">{ld}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -108,8 +113,10 @@ PAGE = """<!DOCTYPE html>
 <main class="wrap">
 <h1>{name} Scholarships for High School Seniors, Class of {year}</h1>
 <p class="sub">{nst} scholarship{s_st} just for {name} students, plus {nnat} national awards any senior can apply to, sorted by deadline. Updated {updated}.</p>
-<div class="trust"><span>100% free</span><span>No sign-up: we never collect your info</span><span>Links checked daily</span></div>
-<a class="btn" href="../?state={code}#list">Filter, search and track these in the full finder</a>
+<div class="trust"><span>100% free</span><span>No sign-up: we never collect your info</span><span>Updated weekly</span></div>
+<a class="btn" href="../?state={code}#list">Filter, search and track these in the full finder</a> <button class="btn line" type="button" id="share">Send this list to a friend</button>
+
+<div class="card soon" id="soon" hidden><h2>Due in the next 30 days</h2><table><tbody></tbody></table></div>
 
 <h2>{name} scholarships</h2>
 {state_block}
@@ -123,10 +130,16 @@ PAGE = """<!DOCTYPE html>
 <h2>Other states</h2>
 <ul class="states">{state_links}</ul>
 </main>
-<footer><div class="wrap">Scholarship Scout is independent and student-run, not affiliated with any scholarship provider. Contact: scholarshipscoutus@gmail.com</div></footer>
+<footer><div class="wrap">Scholarship Scout is independent and student-run, not affiliated with any scholarship provider. Contact: scholarshipscoutus@gmail.com<br>More free tools: <a href="../earnspendgrow/">Earn Spend Grow</a> (budgeting and first-paycheck help) · <a href="https://gridwise-lemon.vercel.app/">Gridwise</a> (learn Excel free)</div></footer>
 <script>
 (function(){{var t=new Date(),k=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
-document.querySelectorAll("tr[data-d]").forEach(function(r){{var d=r.getAttribute("data-d");if(d&&d<k)r.remove();}});}})();
+document.querySelectorAll("tr[data-d]").forEach(function(r){{var d=r.getAttribute("data-d");if(d&&d<k)r.remove();}});
+var e=new Date(t.getTime()+30*864e5),ek=e.getFullYear()+"-"+String(e.getMonth()+1).padStart(2,"0")+"-"+String(e.getDate()).padStart(2,"0");
+var soon=[].slice.call(document.querySelectorAll("main .card:not(.soon) tr[data-d]")).filter(function(r){{var d=r.getAttribute("data-d");return d&&d<=ek;}}).sort(function(a,b){{return a.getAttribute("data-d").localeCompare(b.getAttribute("data-d"));}}).slice(0,5);
+if(soon.length){{var tb=document.querySelector("#soon tbody");soon.forEach(function(r){{tb.appendChild(r.cloneNode(true));}});document.getElementById("soon").hidden=false;}}
+var sb=document.getElementById("share");sb.addEventListener("click",function(){{var u=location.href.split("#")[0],m="Free list of "+document.querySelector("h1").textContent.split(",")[0]+" by deadline: "+u;
+if(navigator.share){{navigator.share({{title:document.title,text:m,url:u}}).catch(function(){{}});}}else{{try{{navigator.clipboard.writeText(m);sb.textContent="Link copied. Paste it in a text!";}}catch(x){{location.href="sms:?&body="+encodeURIComponent(m);}}}}
+if(window.goatcounter&&goatcounter.count)goatcounter.count({{path:"share-state",event:true}});}});}})();
 </script>
 </body>
 </html>
@@ -174,6 +187,7 @@ def main():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
           '  <url><loc>{}/</loc><lastmod>{}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>'.format(SITE, lastmod)]
     sm += ['  <url><loc>{}</loc><lastmod>{}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>'.format(u, lastmod) for u in urls]
+    sm.append('  <url><loc>{}/earnspendgrow/</loc><lastmod>{}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>'.format(SITE, lastmod))
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm) + "\n")
