@@ -4,20 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Scholarships for High School Seniors by State | Scholarship Scout</title>
-<meta name="description" content="750+ free scholarships for U.S. high school seniors, national and for every state, sorted by deadline. No account, no spam. Filter by essay, amount and major, and track what you apply to.">
+<meta name="description" content="800+ free scholarships for U.S. high school seniors, national and for every state, sorted by deadline. No account, no spam. Filter by essay, amount and major, and track what you apply to.">
 <link rel="canonical" href="https://scholarshipscout.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://scholarshipscout.github.io/#site","name":"Scholarship Scout","url":"https://scholarshipscout.github.io/","description":"Free list of national and state scholarships for U.S. high school seniors, sorted by deadline.","inLanguage":"en-US","publisher":{"@id":"https://scholarshipscout.github.io/#org"}},{"@type":"Organization","@id":"https://scholarshipscout.github.io/#org","name":"Scholarship Scout","url":"https://scholarshipscout.github.io/","logo":"https://scholarshipscout.github.io/favicon.svg","email":"scholarshipscoutus@gmail.com"}]}</script>
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scholarship Scout">
-<meta property="og:title" content="Scholarship Scout: 750+ free scholarships for high school seniors">
+<meta property="og:title" content="Scholarship Scout: 800+ free scholarships for high school seniors">
 <meta property="og:description" content="National and state scholarships sorted by deadline. No account, no spam. Free tracker for everything you apply to.">
 <meta property="og:url" content="https://scholarshipscout.github.io/">
 <meta property="og:image" content="https://scholarshipscout.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scholarship Scout: 800+ free scholarships for high school seniors">
+<meta name="twitter:description" content="National and state scholarships sorted by deadline. No account, no spam. Free tracker for everything you apply to.">
+<meta name="twitter:image" content="https://scholarshipscout.github.io/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -266,6 +269,9 @@ footer b{color:var(--ink)}
 #list{padding:0!important}.listHead p{display:none}.printHead{display:block;font-size:12px;margin:0 0 10px}body{background:#fff;color:#000}
 .tableCard{box-shadow:none;border:0}.scroll{overflow:visible}table{font-size:11px}th:last-child,td[data-l="My status"]{display:none}tr{break-inside:avoid}a{color:#000;text-decoration:none}tr.grp button .hint{display:none}td.name a{font-size:12px;font-weight:600}td.name .note{font-size:10.5px;line-height:1.35}td{padding:6px 8px!important}
 .stack thead{display:table-header-group!important}.stack tr{display:table-row!important}.stack td{display:table-cell!important}}
+.shareCard{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center;padding:24px}.shareCard h2{font-size:24px;margin:0}.shareBtns{display:flex;gap:10px;flex-wrap:wrap}.shareCard .done{grid-column:1/-1}
+.proForm{display:grid;gap:10px;margin-top:12px}.proForm input,.proForm select{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg,transparent);color:inherit;font:inherit}
+@media(max-width:640px){.shareCard{grid-template-columns:1fr}}
 </style>
 <script data-goatcounter="https://scholarshipscout.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <meta name="google-site-verification" content="PPC6KPmbjcW_smG3HyC9dg4MHgA7mhn0CH-jl_BeWSg" />
@@ -281,13 +287,13 @@ footer b{color:var(--ink)}
 <section class="hero"><div class="wrap heroGrid">
   <div>
     <h1>Find scholarships you can <em>actually win</em>, before the deadline passes.</h1>
-    <p class="sub"><span id="nAll">750+</span> national and state scholarships for high school seniors, sorted by deadline, with direct links and a free tracker for everything you apply to.</p>
+    <p class="sub"><span id="nAll">800+</span> national and state scholarships for high school seniors, sorted by deadline, with direct links and a free tracker for everything you apply to.</p>
     <form class="finder" id="finder">
       <div><label for="state">Your state</label><select id="state"></select></div>
       <div><label for="q0">Interest (optional)</label><input id="q0" type="search" placeholder="e.g. your major" autocomplete="off"></div>
       <button class="btn blue" type="submit">Show scholarships</button>
     </form>
-    <div class="trust"><span>100% free</span><span>No sign-up: nothing you enter leaves your device</span><span>We never collect or sell your info</span><span>All 50 states + DC, links checked daily</span></div>
+    <div class="trust"><span>100% free</span><span>No account: your tracker stays on your device</span><span>We never sell your info</span><span>All 50 states + DC, updated weekly</span></div>
   </div>
   <aside class="card soon" aria-labelledby="soonT">
     <div class="soonHead"><h3 id="soonT">Due soon</h3><span id="soonScope">National</span></div>
@@ -478,12 +484,18 @@ footer b{color:var(--ink)}
   </div>
 </div></section>
 
+<section id="share" style="padding-top:0"><div class="wrap"><div class="card shareCard">
+  <div><h2>Know a senior who needs money for college?</h2><p class="sub">Send them this list. It's free, and it takes 10 seconds.</p></div>
+  <div class="shareBtns"><button class="btn blue" type="button" id="shareBtn">Send to a friend</button><button class="btn line" type="button" id="copyBtn">Copy link</button></div>
+  <div class="done" id="shareDone" role="status"></div>
+</div></div></section>
+
 <section id="faq" style="padding-top:0"><div class="wrap faq">
   <h2 style="margin-bottom:12px">Questions</h2>
   <details><summary>Who runs this?</summary><p>Scholarship Scout is run by Anish, a high school senior in New Jersey who went through the scholarship search himself and wanted one clean list instead of a dozen ad-filled sites.</p></details>
   <details><summary>Is this every scholarship in the country?</summary><p>No site has every one. There are hundreds of thousands, and many are offered only through a single high school. We cover national awards anyone can apply to and statewide and regional ones for every state, and we add more each week. Ask your school counselor about local awards too.</p></details>
   <details><summary>Is it really free?</summary><p>Yes. The list, the tracker and the weekly email are free, with no account needed. Scout Pro is optional.</p></details>
-  <details><summary>What do you do with my information?</summary><p>Nothing you enter on this site leaves your device: your profile, tracker and essay drafts stay in your browser. If you join the weekly list, we use your email only to send it. We never sell or share it, and you can unsubscribe any time.</p></details>
+  <details><summary>What do you do with my information?</summary><p>Nothing you enter on this site leaves your device: your profile, tracker and essay drafts stay in your browser. If you join the weekly list, your name, email and state are sent to our inbox through FormSubmit (a form service) and used only to send the list. We never sell or share it, and you can unsubscribe any time.</p></details>
   <details><summary>What does "May send offers" mean?</summary><p>Some no-essay drawings are run by companies that use them to find students to market to. They're legitimate, but you may get emails from them. Consider using a separate email for scholarship sign-ups.</p></details>
   <details><summary>Where is my tracker saved?</summary><p>In your browser on the device you're using. It stays when you come back, but it won't appear on another device, and clearing your browser data erases it. Use "Copy my list" to keep a backup.</p></details>
   <details><summary>Do you apply for me?</summary><p>No. You apply on the provider's own site. We find, check and organize.</p></details>
@@ -497,7 +509,7 @@ footer b{color:var(--ink)}
 
 <footer><div class="wrap">
   <div><b>Scholarship Scout</b><p>Independent and student-run. Not affiliated with any scholarship provider.</p></div>
-  <div><p>Contact: <span id="contact"></span></p><p>Details are checked weekly but can change without notice.</p></div>
+  <div><p>Contact: <span id="contact"></span></p><p>Details are checked weekly but can change without notice.</p><p>More free tools: <a href="earnspendgrow/">Earn Spend Grow</a> (budgeting and first-paycheck help) · <a href="https://gridwise-lemon.vercel.app/">Gridwise</a> (learn Excel free)</p></div>
 </div></footer>
 
 <script>
@@ -597,7 +609,7 @@ const matchInfo = x => {
 };
 
 $("contact").textContent = CONTACT;
-$("issueLine").textContent = "Updated " + fmt(ISSUE.date) + " · links checked daily";
+$("issueLine").textContent = "Updated " + fmt(ISSUE.date) + " · updated weekly";
 const sel = $("state");
 sel.innerHTML = "<option value=''>Select your state</option>" + Object.keys(STATES).sort((a,b)=>STATES[a].localeCompare(STATES[b])).map(k => "<option value='" + k + "'>" + esc(STATES[k]) + "</option>").join("");
 sel.value = "";
@@ -883,23 +895,51 @@ $("signup").addEventListener("submit", () => track("signup-submit"));
 
 const mailto = (subject, body) => "mailto:" + CONTACT + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 $("reportLink").addEventListener("click", e => { e.preventDefault(); location.href = mailto("Broken link on Scholarship Scout", "Scholarship name:\nWhat's wrong:"); });
+const FORM_URL = "https://formsubmit.co/ajax/" + CONTACT;
+const sendForm = (fields) => fetch(FORM_URL, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"}, body: JSON.stringify(Object.assign({_template: "table", _captcha: "false"}, fields))})
+  .then(r => r.json()).then(j => { if (!j || (j.success !== true && j.success !== "true")) throw new Error("not sent"); });
+const fallback = (box, subject, body, lead) => {
+  box.innerHTML = "";
+  const p = document.createElement("p"); p.style.margin = "0 0 10px"; p.textContent = lead;
+  const a = document.createElement("a"); a.className = "btn line"; a.style.width = "100%"; a.textContent = "Send it by email instead"; a.href = mailto(subject, body);
+  const t = document.createElement("p"); t.style.margin = "10px 0 0"; t.style.fontSize = "14px"; t.style.color = "var(--mute)"; t.textContent = "Or email " + CONTACT + " with the subject “" + subject + "”.";
+  box.append(p, a, t); box.classList.add("show");
+};
 $("signup").addEventListener("submit", e => {
   e.preventDefault();
-  const done = $("done"), name = $("fName").value.trim(), email = $("fEmail").value.trim(), who = $("fWho").value, st = STATES[state()] || "(not chosen)";
+  const done = $("done"), btn = $("signup").querySelector("button"), name = $("fName").value.trim(), email = $("fEmail").value.trim(), who = $("fWho").value, st = STATES[state()] || "(not chosen)";
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { done.textContent = "Please enter your first name and a valid email."; done.classList.add("show"); return; }
-  done.innerHTML = "";
-  const p = document.createElement("p"); p.style.margin = "0 0 10px"; p.textContent = "Almost done, " + name + ". Send this one email to confirm your spot:";
-  const a = document.createElement("a"); a.className = "btn blue"; a.style.width = "100%"; a.textContent = "Open confirmation email";
-  a.href = mailto("Join Scholarship Scout", "Name: " + name + "\nEmail: " + email + "\nI am a: " + who + "\nState: " + st + "\n\nPlease add me to the free weekly list.");
-  const t = document.createElement("p"); t.style.margin = "10px 0 0"; t.style.fontSize = "14px"; t.style.color = "var(--mute)"; t.textContent = "If nothing opens, email " + CONTACT + " with the subject “Join Scholarship Scout” and your state.";
-  done.append(p, a, t); done.classList.add("show");
+  btn.disabled = true; btn.textContent = "Joining…";
+  sendForm({_subject: "Join Scholarship Scout: " + name + " (" + st + ")", name: name, email: email, "I am a": who, state: st, list: "Free weekly list"})
+    .then(() => { track("signup-sent"); done.textContent = "You're on the list, " + name + "! Your first email comes next Monday. Add " + CONTACT + " to your contacts so it doesn't land in spam."; done.classList.add("show"); $("signup").reset(); btn.textContent = "Joined ✓"; })
+    .catch(() => { track("signup-fallback"); btn.disabled = false; btn.textContent = "Join the list";
+      fallback(done, "Join Scholarship Scout", "Name: " + name + "\nEmail: " + email + "\nI am a: " + who + "\nState: " + st + "\n\nPlease add me to the free weekly list.", "That didn't go through (your network may block it). One more way:"); });
 });
 $("proBtn").addEventListener("click", () => {
-  const pd = $("proDone"); pd.innerHTML = "";
-  const a = document.createElement("a"); a.className = "btn line"; a.style.width = "100%"; a.textContent = "Email to reserve";
-  a.href = mailto("Scout Pro founding spot", "Hi! I'd like to reserve a Scout Pro founding spot.\n\nName:\nState:\nGrade:\nHigh school / town:\nIntended major:\nGPA (optional):");
-  const t = document.createElement("p"); t.style.margin = "10px 0 0"; t.style.fontSize = "14px"; t.style.color = "var(--mute)"; t.textContent = "Or email " + CONTACT + " with the subject “Scout Pro”. Nothing is charged until you confirm.";
-  pd.append(a, t); pd.classList.add("show");
+  const pd = $("proDone"); pd.innerHTML = ""; track("pro-open");
+  const f = document.createElement("form"); f.className = "proForm"; f.noValidate = true;
+  f.innerHTML = '<label>First name<input name="name" autocomplete="given-name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Grade<select name="grade"><option>Senior</option><option>Junior</option><option>Parent</option></select></label><button class="btn" type="submit">Reserve my spot</button><p class="fine" style="margin:0">Nothing is charged. We’ll email you before Pro starts.</p>';
+  f.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const n = f.name.value.trim(), em = f.email.value.trim(), g = f.grade.value, st = STATES[state()] || "(not chosen)";
+    if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { f.querySelector(".fine").textContent = "Please enter your first name and a valid email."; return; }
+    f.querySelector("button").disabled = true;
+    sendForm({_subject: "Scout Pro founding spot: " + n, name: n, email: em, grade: g, state: st, list: "Scout Pro founding spot"})
+      .then(() => { track("pro-sent"); pd.textContent = "Your founding spot is reserved, " + n + ". We'll email you before Pro launches. Nothing is charged."; })
+      .catch(() => fallback(pd, "Scout Pro founding spot", "Hi! I'd like to reserve a Scout Pro founding spot.\n\nName: " + n + "\nEmail: " + em + "\nGrade: " + g + "\nState: " + st, "That didn't go through. One more way:"));
+  });
+  pd.append(f); pd.classList.add("show"); f.name.focus();
+});
+const shareMsg = () => "Free list of 800+ scholarships for high school seniors, sorted by deadline (no sign-up): https://scholarshipscout.github.io/";
+$("shareBtn").addEventListener("click", () => {
+  track("share-click");
+  if (navigator.share) { navigator.share({title: "Scholarship Scout", text: shareMsg(), url: "https://scholarshipscout.github.io/"}).catch(() => {}); return; }
+  location.href = "sms:?&body=" + encodeURIComponent(shareMsg());
+});
+$("copyBtn").addEventListener("click", () => {
+  track("share-copy");
+  const ok = () => { $("shareDone").textContent = "Copied! Paste it in a text or group chat."; $("shareDone").classList.add("show"); };
+  try { navigator.clipboard.writeText(shareMsg()).then(ok, () => { $("shareDone").textContent = shareMsg(); $("shareDone").classList.add("show"); }); } catch (x) { $("shareDone").textContent = shareMsg(); $("shareDone").classList.add("show"); }
 });
 
 // profile UI
