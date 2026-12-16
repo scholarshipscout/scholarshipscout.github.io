@@ -1,0 +1,50 @@
+name: Rebuild state pages
+
+# Rebuilds the 51 state pages and sitemap.xml from scholarships.json.
+on:
+  schedule:
+    - cron: "20 10 * * 1"   # Mondays, early morning Eastern
+  push:
+    branches: [main]
+    paths:
+      - scholarships.json
+      - tools/build_state_pages.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: rebuild-state-pages
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build state pages
+        run: |
+          python3 -c "import json; d = json.load(open('scholarships.json')); assert len(d) > 300, 'scholarship list looks too short'"
+          python3 tools/build_state_pages.py
+      - name: Save changes
+        id: save
+        run: |
+          rm -rf tools/__pycache__
+          git config user.name "Scholarship Scout"
+          git config user.email "scholarshipscoutus@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+          else
+            git commit -m "Rebuild state pages"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish the site
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Publish request not needed"
